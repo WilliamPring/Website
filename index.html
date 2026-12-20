@@ -56,7 +56,7 @@
     <header class="hero">
       <h1>William Pring</h1>
       <p class="hero-role">Tech Lead · Backend &amp; Platform · Greater Toronto Area</p>
-      <!-- [X] Claim + proof: keep the numbers only once TELUS has OK'd them for public use. -->
+      <!-- Claim + proof: keep the numbers only once TELUS has OK'd them for public use. -->
       <p class="hero-claim">I replace legacy backends without breaking the app that depends on them. Right now that's the API platform behind My TELUS: 100+ legacy routes audited and moved domain by domain, no big-bang cutover.</p>
       <p class="hero-sub">Nine years of distributed systems, platform migrations and observability. At home I run a GitOps Kubernetes cluster with the same discipline: pinned, reviewed, and written down.</p>
       <div class="hero-cta">
@@ -85,8 +85,8 @@
         <li class="card">
           <p class="card-kicker">Work · 2025–present</p>
           <h3>Migrating a legacy BFF without breaking the app</h3>
-          <p>Designed the NestJS/Nx platform that replaces the Express backend-for-frontend behind My TELUS, then moved it route by route: a full audit, routes with no callers deleted instead of ported, edge routing so each move is a config change.</p>
-          <p class="card-result">Result: [X] of [X] routes on the new platform · [X] incidents from the cutover · iOS rating 3.2 → 4.5</p>
+          <p>Designed the NestJS/Nx platform that replaces the Express backend-for-frontend behind My TELUS, then moved the app onto it route by route: a full audit of 100+ legacy routes, routes with no callers skipped instead of ported, and every move proven against the legacy tests before traffic switched.</p>
+          <p class="card-result">Result: 17 production services carrying ~40% of the app's API traffic · 1,400+ commits from 26 engineers since Feb 2025</p>
           <div class="project-links">
             <!-- [X] drafts/ is not deployed: this link 404s until you run tools/publish-post.sh migrating-a-legacy-bff -->
             <a href="writing/migrating-a-legacy-bff">Write-up (soon)</a>
@@ -96,7 +96,7 @@
           <p class="card-kicker">Personal · 2026–present</p>
           <h3>A homelab run like production</h3>
           <p>k3s on Proxmox, every app deployed by Argo CD from git. Updates auto-merge only for apps that can roll back; databases and cluster plumbing stay manual. Secrets in OpenBao, Cloudflare in OpenTofu, a CI check that enforces the repo's own rules.</p>
-          <p class="card-result">Result: [X] apps · [X] nodes · [X] commits · rebuilt from zero in [X] hours</p>
+          <p class="card-result">Result: 20+ apps on 2 nodes · 430+ commits since Aug 2026 · every change rendered and checked in CI</p>
           <div class="project-links">
             <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">Code ↗</a>
             <!-- [X] drafts/ is not deployed: this link 404s until you run tools/publish-post.sh homelab -->
@@ -107,14 +107,10 @@
           <p class="card-kicker">Personal · 2026</p>
           <h3>apptray: a launcher I use every day</h3>
           <p>A window switcher, launcher and command runner for i3, in Go with Fyne. It replaced rofi on my desktop: fuzzy search, Alt-Tab switching, search by what an app does, and ranking that learns from use.</p>
-          <!-- [X] Add a screenshot or short GIF: images/apptray.webp + .png, ≤1600px, then uncomment.
           <figure class="card-media">
-            <picture>
-              <source srcset="/images/apptray.webp" type="image/webp">
-              <img src="/images/apptray.png" alt="apptray showing fuzzy search results over an i3 desktop" width="1200" height="750" loading="lazy" decoding="async">
-            </picture>
-          </figure> -->
-          <p class="card-result">Result: [X] launches a day · [X] ms to first result</p>
+            <img src="/images/apptray-demo.gif" alt="apptray switching to an open window, fuzzy-searching apps, running a command and pinning an app" width="600" height="471" loading="lazy" decoding="async">
+          </figure>
+          <p class="card-result">Result: replaced rofi as my daily launcher · ~6,000 lines of Go, 78 tests · built in five weeks</p>
           <div class="project-links">
             <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">Code ↗</a>
           </div>
@@ -133,15 +129,18 @@
             <p class="tl-company" data-years="2022–present">TELUS Digital <span class="tl-badge">current</span></p>
             <p class="tl-role">Tech Lead · Mar 2023–present · Remote</p>
             <p class="tl-role tl-role--prev">Senior Back End Engineer · 2022–2023 · Toronto</p>
-            <!-- [X] Get public sign-off on every TELUS number below before pushing. -->
+            <!-- Sources (Dec 2026): Dynatrace prod 22 Nov–20 Dec (17 services, ~11.5M req/day, ~41% on new platform);
+                 api-platform-my-telus origin/main (1,481 commits, 26 authors, first commit 2025-02-03);
+                 docs/deployment/bff-scale-sizing-2026.md; docs/PagerDutyCmdbDynatrace.md; myacc git history.
+                 [X] Get public sign-off on every TELUS number before pushing. -->
             <ul class="tl-bullets">
-              <li>Architected a NestJS/Nx API platform to replace the legacy Express BFF behind the My TELUS app (200k+ users, 2M+ daily requests): one deployable service per domain, shared libraries, path-based edge routing.</li>
-              <li>Audited 100+ legacy endpoints across 24 domains and led the migration route by route, sequenced by risk; deleted routes with no callers instead of porting them ([X] retired so far).</li>
+              <li>Architected a NestJS/Nx API platform to replace the legacy Express BFF behind the My TELUS app (200k+ users, 10M+ API requests a day): one deployable service per domain, shared libraries, path-based edge routing.</li>
+              <li>Audited 100+ legacy endpoints across 24 domains and led the migration route by route, sequenced by risk; skipped routes with no callers instead of porting them.</li>
               <li>Backend reliability work that contributed to the iOS rating rising from 3.2 to 4.5 and crash-free sessions from 90% to 99.4%.</li>
-              <li>Moved the legacy BFF from OpenShift to GKE and replaced Jenkins and New Relic with [X] CI/CD and Dynatrace managed in Terraform.</li>
-              <li>Sized autoscaling for 17 production services before peak season from CPU per request measured in Dynatrace; found [X] misconfigured autoscalers before they failed under load.</li>
-              <li>Routed alerts to the squad that owns each domain and wrote the setup guide [X] squads now follow.</li>
-              <li>Wrote the API design guidelines, a CI-enforced CODEOWNERS check and the endpoint-porting recipe; [X] engineers have shipped routes with it.</li>
+              <li>Moved the legacy BFF from OpenShift to GKE and replaced Jenkins and New Relic with GitHub Actions and Dynatrace managed in Terraform. The new platform ships through staged production canaries.</li>
+              <li>Sized autoscaling for 17 production services before peak season from CPU per request measured in Dynatrace; found 9 services still on a fixed-size placeholder and one pinned at its ceiling, and fixed them before a load test proved the new limits.</li>
+              <li>Found 7 of 17 production domains paged nobody; wrote the guide that tags each domain and routes its alerts to the owning squad.</li>
+              <li>Wrote the API design guidelines, a CI-enforced CODEOWNERS check and the endpoint-porting recipe, later packaged as an AI coding-agent skill; 16 engineers have ported endpoints onto the platform.</li>
               <li>Mentor [X] engineers; [X] of them now own a domain end to end.</li>
             </ul>
             <div class="tl-links">

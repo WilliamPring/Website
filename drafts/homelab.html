@@ -79,7 +79,7 @@
 
       <p>Most homelab posts are a parts list and a screenshot of a dashboard. This one is about the decisions: what is allowed to change by itself, what never is, where the secrets live, and what is reachable from the internet. Those are the same questions I answer at work, with lower stakes and nobody to blame but me.</p>
 
-      <p>The short version: a small k3s cluster on Proxmox, every app deployed by Argo CD from a <a href="https://github.com/WilliamPring/Homelab">public git repo</a>, about [X] apps for photos, music, books and private search. Everything below is in that repo.</p>
+      <p>The short version: a small k3s cluster on Proxmox, every app deployed by Argo CD from a <a href="https://github.com/WilliamPring/Homelab">public git repo</a>, more than 20 apps for photos, music, books and private search. Everything below is in that repo.</p>
 
       <!-- TODO diagram: git → Argo CD → k3s (master + worker) → NFS / Postgres / Valkey; OpenBao beside the
            cluster; Tailscale for me, Cloudflare tunnel for the few public hosts. Export as SVG to
@@ -107,7 +107,7 @@
       <p>Everything is pinned: image tags, chart versions, tool versions. <code>latest</code> is invisible to Renovate, so a floating tag is an update I'll never hear about.</p>
 
       <h2>2. Only apps that can roll back update themselves</h2>
-      <p>[X] apps (the allow-list) auto-sync, and Renovate merges their non-major updates on its own once CI is green and the release is three days old. Merging is deploying for those. Everything else is a manual sync, for a written-down reason:</p>
+      <p>About ten apps, on an explicit allow-list, auto-sync, and Renovate merges their non-major updates on its own once CI is green and the release is three days old. Merging is deploying for those. Everything else is a manual sync, for a written-down reason:</p>
       <ul>
         <li><strong>Data migrations with no way back</strong> (Immich, Calibre): a bad schema migration is a restore, not a rollback.</li>
         <li><strong>The alerting path</strong> (Bark, Gatus): the thing that tells me the cluster is broken can't break with it.</li>
@@ -117,7 +117,7 @@
       <p>Two allow-listed apps still don't auto-merge: one runs database migrations and has no backup yet, the other runs preview builds. Major versions are always a reviewed PR. The allow-list and the Renovate rule must match, so changing one means changing both in the same PR.</p>
 
       <h2>3. The secrets live outside the cluster</h2>
-      <p>I started with SOPS and age: encrypted files in git, decrypted by an Argo plugin. [X Confirm the real reason: e.g. every app needed the decryption plugin in Argo's repo server, and rotating a value meant a commit.] I moved to OpenBao (the open-source Vault fork) and the External Secrets Operator, one app at a time, and retired SOPS in November 2026.</p>
+      <p>I started with SOPS and age: encrypted files in git, decrypted by an Argo plugin. Decrypting inside Argo meant patching its repo server to carry the KSOPS plugin, and rotating any value meant re-encrypting a file and committing it. I moved to OpenBao (the open-source Vault fork) and the External Secrets Operator, one app at a time, and retired SOPS in November 2026.</p>
       <p>OpenBao runs in its own LXC, deliberately <em>outside</em> k3s. If the cluster dies, the secrets I need to rebuild it are not inside it. It is also never behind the Cloudflare tunnel.</p>
       <p>Secret <em>values</em> never touch git, but the key <em>names</em> do, on purpose: CI checks every <code>secretKeyRef</code> against them. One gotcha: External Secrets writes nothing until every key it lists exists, so one missing key freezes that app's whole Secret. New keys go into OpenBao before the merge, not after.</p>
 
