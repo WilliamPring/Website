@@ -184,58 +184,64 @@
       <ul class="project-list">
         <li>
           <div class="project-header">
+            <h3>Homelab</h3>
+            <span class="year">2026–present</span>
+          </div>
+          <p>A self-hosted Kubernetes cluster on Proxmox: k3s provisioned with Ansible, apps deployed through Argo CD GitOps, Cloudflare managed with OpenTofu, and Grafana, Prometheus and Loki watching all of it. Photos, music, books and private search on hardware I control, reachable over Tailscale with real HTTPS.</p>
+          <div class="project-links">
+            <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+        <li>
+          <div class="project-header">
             <h3>apptray</h3>
             <span class="year">2026</span>
           </div>
           <p>A window switcher, app launcher and command runner for i3, written in Go with Fyne. Fuzzy search, Alt-Tab-style window switching, search by what an app does, pins and tags, and it learns what you use. Built to replace rofi on my own desktop.</p>
-          <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">github.com/WilliamPring/apptray →</a>
+          <div class="project-links">
+            <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">Code ↗</a>
+          </div>
         </li>
         <li>
           <div class="project-header">
             <h3>My Linux Machine</h3>
             <span class="year">2015–present</span>
           </div>
-          <p>A decade of Linux configuration: window manager, shell, editor, and tooling, built from scratch. An ongoing exercise in knowing exactly what's running on your system.</p>
-          <a href="writing/linux-and-dotfiles">Read the write-up →</a>
-          <a href="https://github.com/WilliamPring/dotfile" target="_blank" rel="noopener">github.com/WilliamPring/dotfile →</a>
+          <p>A decade of Arch and i3 configuration: window manager, shell, editor, and tooling, built from scratch. An ongoing exercise in knowing exactly what's running on your system.</p>
+          <div class="project-links">
+            <a href="writing/linux-and-dotfiles">Write-up</a>
+            <a href="https://github.com/WilliamPring/dotfile" target="_blank" rel="noopener">Dotfiles ↗</a>
+          </div>
         </li>
         <li>
           <div class="project-header">
-            <h3>Mechanical Keyboards Build</h3>
+            <h3>GPU Passthrough</h3>
+            <span class="year">2022–present</span>
+          </div>
+          <p>Windows in a VM with near-native GPU performance inside Arch: IOMMU, vfio-pci, CPU pinning, hugepages, and audio routed back through PipeWire.</p>
+          <div class="project-links">
+            <a href="writing/gpu-passthrough">Write-up</a>
+          </div>
+        </li>
+        <li>
+          <div class="project-header">
+            <h3>Mechanical Keyboards</h3>
             <span class="year">2019–2020</span>
           </div>
-          <p>Built two custom keyboards during COVID, learning the full process from scratch: sourcing parts, modding and lubing switches, soldering, and desoldering.</p>
-          <a href="writing/building-a-mechanical-keyboard">Read the write-up →</a>
+          <p>Two custom keyboards built during COVID, learning the full process from scratch: sourcing parts, modding and lubing switches, soldering, and desoldering.</p>
+          <div class="project-links">
+            <a href="writing/building-a-mechanical-keyboard">Write-up</a>
+          </div>
         </li>
         <li>
           <div class="project-header">
             <h3>GPU Mining Rig</h3>
             <span class="year">2017</span>
           </div>
-          <p>Designed, built, and maintained a 6× GTX 1070 cryptocurrency mining machine, tackling hardware compatibility, thermal management, and mining software from scratch.</p>
-          <a href="writing/building-a-mining-rig">Read the write-up →</a>
-        </li>
-
-      </ul>
-    </section>
-
-    <section id="writing">
-      <h2>Recent Writing</h2>
-      <ul class="writing-list">
-        <li>
-          <a href="writing/gpu-passthrough">GPU Passthrough to Windows</a>
-          <span class="date">2022–present</span>
-          <p>Running Windows in a VM with near-native GPU performance inside Arch. IOMMU, vfio-pci, CPU pinning, hugepages, and audio.</p>
-        </li>
-        <li>
-          <a href="writing/linux-and-dotfiles">My Linux Machine</a>
-          <span class="date">2015–present</span>
-          <p>Arch, i3, and a decade of configuration. How the setup came together and why.</p>
-        </li>
-        <li>
-          <a href="writing/building-a-mechanical-keyboard">Building a Mechanical Keyboard</a>
-          <span class="date">2019–2020</span>
-          <p>Two custom builds during COVID: switch modding, stabilizer mods, and learning to solder from scratch.</p>
+          <p>A 6× GTX 1070 mining machine designed and built from scratch, and a lesson in thermal management: a frame redesign dropped GPU temps by 20°C.</p>
+          <div class="project-links">
+            <a href="writing/building-a-mining-rig">Write-up</a>
+          </div>
         </li>
       </ul>
       <a class="section-more" href="writing">All writing →</a>
@@ -243,7 +249,7 @@
 
     <section id="toolbox">
       <h2>Toolbox</h2>
-      <p class="tray-intro">What's in the tray, at work and at home.</p>
+      <p class="tray-intro">What's in the tray: at work, on my desk, and running in the closet.</p>
 
       <div class="tray-group">
         <h3>Work</h3>
@@ -270,6 +276,34 @@
           <li><span class="tray-icon" aria-hidden="true">Yz</span><span class="tray-name">Yazi</span><span class="tray-role">Files</span></li>
           <li><span class="tray-icon" aria-hidden="true">PW</span><span class="tray-name">PipeWire</span><span class="tray-role">Audio</span></li>
           <li><span class="tray-icon" aria-hidden="true">VM</span><span class="tray-name">KVM + vfio</span><span class="tray-role">GPU passthrough</span></li>
+        </ul>
+      </div>
+
+      <div class="tray-group">
+        <h3>Homelab platform</h3>
+        <ul class="tray">
+          <li><span class="tray-icon" aria-hidden="true">PVE</span><span class="tray-name">Proxmox</span><span class="tray-role">Hypervisor</span></li>
+          <li><span class="tray-icon" aria-hidden="true">k3s</span><span class="tray-name">k3s</span><span class="tray-role">Kubernetes</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Ar</span><span class="tray-name">Argo CD</span><span class="tray-role">GitOps</span></li>
+          <li><span class="tray-icon" aria-hidden="true">An</span><span class="tray-name">Ansible</span><span class="tray-role">Provisioning</span></li>
+          <li><span class="tray-icon" aria-hidden="true">tf</span><span class="tray-name">OpenTofu</span><span class="tray-role">Cloudflare as code</span></li>
+          <li><span class="tray-icon" aria-hidden="true">TS</span><span class="tray-name">Tailscale</span><span class="tray-role">Mesh VPN</span></li>
+          <li><span class="tray-icon" aria-hidden="true">cm</span><span class="tray-name">cert-manager</span><span class="tray-role">TLS</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Gf</span><span class="tray-name">Grafana stack</span><span class="tray-role">Metrics &amp; logs</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Gt</span><span class="tray-name">Gatus</span><span class="tray-role">Uptime</span></li>
+        </ul>
+      </div>
+
+      <div class="tray-group">
+        <h3>Self-hosted</h3>
+        <ul class="tray">
+          <li><span class="tray-icon" aria-hidden="true">Im</span><span class="tray-name">Immich</span><span class="tray-role">Photos</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Nv</span><span class="tray-name">Navidrome</span><span class="tray-role">Music</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Kv</span><span class="tray-name">Kavita</span><span class="tray-role">Manga &amp; comics</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Cw</span><span class="tray-name">Calibre-Web</span><span class="tray-role">Ebooks</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Sx</span><span class="tray-name">SearXNG</span><span class="tray-role">Private search</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Kk</span><span class="tray-name">Karakeep</span><span class="tray-role">Bookmarks</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Ac</span><span class="tray-name">Actual</span><span class="tray-role">Budget</span></li>
         </ul>
       </div>
     </section>

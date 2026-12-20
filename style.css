@@ -184,11 +184,7 @@ section h2 {
   margin-bottom: 0.3rem;
 }
 
-.project-list a {
-  display: block;
-  font-size: 0.875rem;
-  margin-top: 0.2rem;
-}
+
 
 /* ----------------------------------------
    Timeline / Experience (merged)
@@ -295,14 +291,16 @@ section h2 {
   margin-top: 0.35rem;
 }
 
-.tl-links {
+.tl-links,
+.project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.6rem;
 }
 
-.tl-links a {
+.tl-links a,
+.project-links a {
   font-size: 0.775rem;
   color: var(--muted);
   border: 1px solid var(--border);
@@ -311,7 +309,8 @@ section h2 {
   transition: color 0.15s, border-color 0.15s;
 }
 
-.tl-links a:hover {
+.tl-links a:hover,
+.project-links a:hover {
   color: var(--accent);
   border-color: var(--accent);
   text-decoration: none;
