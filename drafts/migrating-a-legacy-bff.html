@@ -85,30 +85,34 @@
       <h2>Designing the Platform</h2>
       <p>The first commits set the foundations that every later endpoint inherits: request validation, guards and middleware, one standard shape for errors and responses, security headers, compression and structured logging. Getting those right once meant nobody had to make those decisions per route again.</p>
       <p>We moved to an Nx monorepo with one deployable service per domain. Domains share libraries for config, caching, networking and auth, but deploy, scale and fail independently. A billing problem should not take down plan changes.</p>
-      <p>At the edge, path-based routing sends each domain's traffic to its own service. That is also what makes the migration incremental: moving a route is a routing change, not a release of the whole backend.</p>
+      <p>Path-based routing sends each domain's traffic to its own service, and the app chooses per route which backend it calls. That is what makes the migration incremental: moving a route is a flag in the app, not a release of the whole backend, and moving it back is the same flag.</p>
       <!-- TODO: a simple diagram here (app → edge routing → domain services → upstreams) would help a lot. -->
 
       <h2>Migrating Route by Route</h2>
       <p>The migration started with an audit of every legacy route, more than a hundred across two dozen domains, each marked migrated, partial, not migrated or new. The backlog is ordered by domain with a reason for each position.</p>
       <p>One rule saved real time: a route with no callers in the current app is not migrated. A port is a chance to delete API surface, not just copy it.</p>
       <p>I also wrote a worked recipe for porting an endpoint so the rest of the team could move routes consistently without me in every review.</p>
-      <!-- TODO: what parity checks did you rely on (Bruno tests, mocks, comparing responses)? One paragraph. -->
+      <p>Parity is proven, not assumed. Before porting a route we run its existing legacy API tests to get a baseline, then port those tests with every assertion kept, and the route isn't done until they pass against real non-production backends. Mocks are switched on per request with a header, so the app team can test every state without touching upstreams. A response-by-response diff between the two backends is next.</p>
 
-      <h2>Redesign, Don't Port</h2>
-      <p><!-- TODO: The account-info redesign proposal: why the app's start-up data call deserved a clean-slate design instead of a 1:1 port. Keep it at the level of the principle and the trade-offs. --></p>
+      <h2>Port First, Redesign Second</h2>
+      <p>The call the app makes at start-up to load the account is the clearest example of a contract worth questioning. It blocks the whole app until it returns. Auditing it against the app's code, 17 of its fields are never read, 3 are sent and ignored, and 2 that the app reads are never sent at all. The response carries two parallel lists with nothing saying which item is which, and 11 fields are duplicated across them. A failure in one part fails the whole request.</p>
+      <p>I wrote a proposal for a clean shape: one list of accounts, each with a type the server sets, a shared core, and a flat list of products. I deliberately didn't split it into several calls, because switching accounts in the app doesn't refetch, so smaller calls would have bought nothing.</p>
+      <p>But it isn't what shipped first. What shipped was a strict, test-for-test port, plus upstream timeouts so one slow dependency can't hold the app hostage. Changing the contract and changing the backend in the same release means that when something breaks, you can't tell which change broke it. Port first, prove parity, then redesign as its own change. [X Status of the redesign when you publish.]</p>
 
       <h2>Sizing for Peak Season</h2>
-      <p>Before the busiest stretch of the year, I sized autoscaling for every production domain service from measured CPU per request in Dynatrace instead of copying the legacy numbers. Each target applied explicit factors for cutover traffic, seasonality and load we had not tested. Doing the maths exposed misconfigured requests and autoscalers that would otherwise have surfaced under load.</p>
+      <p>Before the busiest stretch of the year, I sized autoscaling for every production domain service from measured CPU per request in Dynatrace instead of copying the legacy numbers. Each target applied explicit factors for cutover traffic, seasonality and load we had not tested. Doing the maths exposed problems that would otherwise have surfaced under load: nine services still on a fixed two-pod placeholder from their canary setup, one whose memory request was below what it actually used so it sat at its scaling ceiling, and CPU targets set high enough that scaling would start too late. A load test afterwards pushed three services to their new limits, and we raised those too.</p>
       <p>A smaller fix from the same review: cache reconnects now back off exponentially with a cap, instead of piling reconnect attempts onto live requests during a failover.</p>
 
       <h2>Observability and Ownership</h2>
-      <p>Each domain service reports to Dynatrace, and alerts route to the squad that owns the domain rather than to a shared inbox. I wrote the guide squads use to get their services tagged and on-call routing set up. <!-- TODO: add the Grafana side. --></p>
+      <p>Each domain service reports to Dynatrace, and alerts route to the squad that owns the domain rather than to a shared inbox. When I checked, 7 of the 17 production domains paged nobody. I wrote the guide squads use to get their services tagged and on-call routing set up. Dynatrace covers each service: request rate, errors, latency and traces. The edge's access logs live in Grafana, which is where you see what the app actually called, per route and status code, whichever backend answered.</p>
 
       <h2>Standards That Outlast Me</h2>
       <p>API design guidelines, CODEOWNERS enforced by a CI check, a PR template, security scanning and pinned dependencies. None of it is exciting. All of it is why the platform stays consistent as more engineers contribute.</p>
 
       <h2>What I'd Do Differently</h2>
-      <p><!-- TODO: The most valuable section. Honest lessons: what you'd decide earlier, what took longer than expected. --></p>
+      <p><strong>Never turn an error into empty data.</strong> After one cutover, a figure on the overview screen showed zero for every account. An upstream call was failing almost every time, and the code read the failure as an empty list, so nothing alerted and nothing looked broken. A missing value should look missing. <!-- [X] Get sign-off before publishing this one: it was customer-visible. --></p>
+      <p><strong>Keep the audit alive, or stop quoting it.</strong> The route audit was generated once and then edited by hand, and its headline counts drifted from its own rows. A tracker that people stop trusting is worse than none. [X What you'd do instead: e.g. generate it in CI from the code.]</p>
+      <p>[X] Something that took longer than expected, and why.</p>
 
     </article>
 

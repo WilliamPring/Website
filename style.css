@@ -118,6 +118,14 @@ header p {
   max-width: 520px;
 }
 
+header p.role {
+  max-width: none;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -185,6 +193,33 @@ section h2 {
 }
 
 
+
+.project-list .project-stack {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.project-media {
+  margin: 0.9rem 0 0.4rem;
+}
+
+.project-media img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.subhead {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2.5rem 0 1rem;
+}
 
 /* ----------------------------------------
    Timeline / Experience (merged)
@@ -657,6 +692,26 @@ figcaption {
   color: var(--muted);
   width: 30%;
   padding-right: 1rem;
+}
+
+.author-note {
+  margin-top: 2.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.author-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.author-note a {
+  display: inline;
+  font-size: inherit;
+  margin: 0;
 }
 
 .article-footer {

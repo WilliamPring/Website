@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Homelab: Self-Hosting on Hardware I Control · William Pring</title>
-  <meta name="description" content="How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.">
+  <title>Running a Homelab Like Production: 5 Decisions and 1 Outage · William Pring</title>
+  <meta name="description" content="A k3s homelab deployed by Argo CD from git: which apps update themselves and which never do, where the secrets live, what is exposed, and the 502 I caused importing a Cloudflare tunnel into OpenTofu.">
   <link rel="canonical" href="https://williampring.ca/writing/homelab">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://williampring.ca/writing/homelab">
-  <meta property="og:title" content="My Homelab: Self-Hosting on Hardware I Control · William Pring">
-  <meta property="og:description" content="How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.">
+  <meta property="og:title" content="Running a Homelab Like Production: 5 Decisions and 1 Outage · William Pring">
+  <meta property="og:description" content="A k3s homelab deployed by Argo CD from git: which apps update themselves and which never do, where the secrets live, what is exposed, and the 502 I caused importing a Cloudflare tunnel into OpenTofu.">
   <meta property="og:site_name" content="William Pring">
   <meta property="og:locale" content="en_CA">
   <meta property="article:published_time" content="2026-12-19">
@@ -19,8 +19,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="My Homelab: Self-Hosting on Hardware I Control · William Pring">
-  <meta name="twitter:description" content="How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.">
+  <meta name="twitter:title" content="Running a Homelab Like Production: 5 Decisions and 1 Outage · William Pring">
+  <meta name="twitter:description" content="A k3s homelab deployed by Argo CD from git: which apps update themselves and which never do, where the secrets live, what is exposed, and the 502 I caused importing a Cloudflare tunnel into OpenTofu.">
   <meta name="twitter:image" content="https://williampring.ca/images/og/default.jpg">
   <meta name="author" content="William Pring">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -36,8 +36,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "My Homelab: Self-Hosting on Hardware I Control",
-    "description": "How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.",
+    "headline": "Running a Homelab Like Production: 5 Decisions and 1 Outage",
+    "description": "A k3s homelab deployed by Argo CD from git: which apps update themselves and which never do, where the secrets live, what is exposed, and the 502 I caused importing a Cloudflare tunnel into OpenTofu.",
     "datePublished": "2026-12-19",
     "dateModified": "2026-12-19",
     "image": "https://williampring.ca/images/og/default.jpg",
@@ -55,7 +55,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "William Pring", "item": "https://williampring.ca/" },
       { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://williampring.ca/writing" },
-      { "@type": "ListItem", "position": 3, "name": "My Homelab: Self-Hosting on Hardware I Control", "item": "https://williampring.ca/writing/homelab" }
+      { "@type": "ListItem", "position": 3, "name": "Running a Homelab Like Production: 5 Decisions and 1 Outage", "item": "https://williampring.ca/writing/homelab" }
     ]
   }
   </script>
@@ -64,64 +64,92 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <main id="content">
     <nav class="breadcrumb">
-      <a href="/">William Pring</a> <span>/</span> <a href="/writing">Writing</a> <span>/</span> My Homelab: Self-Hosting on Hardware I Control
+      <a href="/">William Pring</a> <span>/</span> <a href="/writing">Writing</a> <span>/</span> Running a Homelab Like Production: 5 Decisions and 1 Outage
     </nav>
 
     <article>
       <header class="article-header">
-        <h1>My Homelab: Self-Hosting on Hardware I Control</h1>
-        <p class="article-meta"><span>Ongoing</span><span>READ_TIME</span></p>
+        <h1>Running a Homelab Like Production: 5 Decisions and 1 Outage</h1>
+        <p class="article-meta"><span>2026–present</span><span>READ_TIME</span></p>
       </header>
 
-      <!-- TODO: Replace every TODO block, then run tools/publish-post.sh homelab.
-           Keep the voice of the other write-ups: first person, plain, "why" before "how". -->
+      <!-- TODO before publishing: fill every [X], add the photo + diagram, re-read in your own voice,
+           then run tools/publish-post.sh homelab. Public-safe: no IPs, no internal hostnames beyond
+           the public ones already on the site, no account IDs. -->
 
-      <p><!-- TODO intro: why a homelab at all? Tie back to the theme of the site: knowing exactly what's running, not trusting someone else's cloud with your data. 2–3 short paragraphs. --></p>
+      <p>Most homelab posts are a parts list and a screenshot of a dashboard. This one is about the decisions: what is allowed to change by itself, what never is, where the secrets live, and what is reachable from the internet. Those are the same questions I answer at work, with lower stakes and nobody to blame but me.</p>
 
-      <h2>Why Run One</h2>
-      <p><!-- TODO: What problem it solves for you (privacy, learning, replacing subscriptions, a place to break things that isn't production). --></p>
+      <p>The short version: a small k3s cluster on Proxmox, every app deployed by Argo CD from a <a href="https://github.com/WilliamPring/Homelab">public git repo</a>, more than 20 apps for photos, music, books and private search. Everything below is in that repo.</p>
 
-      <h2>Hardware</h2>
+      <!-- TODO diagram: git → Argo CD → k3s (master + worker) → NFS / Postgres / Valkey; OpenBao beside the
+           cluster; Tailscale for me, Cloudflare tunnel for the few public hosts. Export as SVG to
+           images/homelab-diagram.svg and use a <figure> like the photo below. -->
+
+      <h2>The hardware</h2>
       <table class="spec-table">
-        <tr><td>Host</td><td><!-- TODO e.g. mini PC / rack server / old desktop --></td></tr>
-        <tr><td>CPU / RAM</td><td><!-- TODO --></td></tr>
-        <tr><td>Storage</td><td><!-- TODO disks, RAID / ZFS layout --></td></tr>
-        <tr><td>Network</td><td><!-- TODO router, switch, access points --></td></tr>
-        <tr><td>Power</td><td><!-- TODO UPS, idle wattage --></td></tr>
+        <tr><td>Hypervisor</td><td>Proxmox on [X host: model, CPU]</td></tr>
+        <tr><td>Cluster</td><td>k3s: one master and a 32&nbsp;GB worker for the heavy apps (Immich)</td></tr>
+        <tr><td>Storage</td><td>NFS from a NAS, moving to TrueNAS ([X disks / layout])</td></tr>
+        <tr><td>Data services</td><td>Postgres and Valkey in their own LXC containers, outside the cluster</td></tr>
+        <tr><td>Power</td><td>[X UPS, idle watts]</td></tr>
       </table>
-      <!-- TODO photo: put it in images/, run cwebp to make a .webp, then use:
+      <!-- TODO photo: images/homelab.jpg + .webp (README has the commands), then:
       <figure>
         <picture>
-          <source srcset="/images/homelab-rack.webp" type="image/webp">
-          <img src="/images/homelab-rack.jpg" alt="DESCRIBE THE PHOTO" width="1200" height="900" loading="lazy" decoding="async">
+          <source srcset="/images/homelab.webp" type="image/webp">
+          <img src="/images/homelab.jpg" alt="DESCRIBE THE PHOTO" width="1200" height="900" loading="lazy" decoding="async">
         </picture>
         <figcaption>Caption.</figcaption>
       </figure> -->
 
-      <h2>Hypervisor and Layout</h2>
-      <p><!-- TODO: Proxmox / KVM / bare-metal Docker? VMs vs containers and why. Link the GPU passthrough write-up if relevant: <a href="/writing/gpu-passthrough">GPU passthrough</a>. --></p>
+      <h2>1. Git is the only way in</h2>
+      <p>An Argo CD ApplicationSet turns every <code>kubernetes/apps/&lt;namespace&gt;/&lt;app&gt;/</code> directory into an Application. Adding an app means adding a directory; nobody writes Application manifests by hand, and nothing is changed with <code>kubectl edit</code>. If it isn't in git, it doesn't exist after the next rebuild.</p>
+      <p>Everything is pinned: image tags, chart versions, tool versions. <code>latest</code> is invisible to Renovate, so a floating tag is an update I'll never hear about.</p>
 
-      <h2>Networking</h2>
-      <p><!-- TODO: VLANs, DNS (Pi-hole / AdGuard / Unbound), reverse proxy, remote access (WireGuard / Tailscale), what is and isn't exposed to the internet. --></p>
-
-      <h2>What Runs On It</h2>
+      <h2>2. Only apps that can roll back update themselves</h2>
+      <p>About ten apps, on an explicit allow-list, auto-sync, and Renovate merges their non-major updates on its own once CI is green and the release is three days old. Merging is deploying for those. Everything else is a manual sync, for a written-down reason:</p>
       <ul>
-        <li><!-- TODO service — what it replaces --></li>
-        <li><!-- TODO --></li>
-        <li><!-- TODO --></li>
+        <li><strong>Data migrations with no way back</strong> (Immich, Calibre): a bad schema migration is a restore, not a rollback.</li>
+        <li><strong>The alerting path</strong> (Bark, Gatus): the thing that tells me the cluster is broken can't break with it.</li>
+        <li><strong>The VPN lock</strong> on the download client: a bad update could leak traffic outside the tunnel.</li>
+        <li><strong>Cluster plumbing</strong> (cert-manager, External Secrets): every app depends on them.</li>
+      </ul>
+      <p>Two allow-listed apps still don't auto-merge: one runs database migrations and has no backup yet, the other runs preview builds. Major versions are always a reviewed PR. The allow-list and the Renovate rule must match, so changing one means changing both in the same PR.</p>
+
+      <h2>3. The secrets live outside the cluster</h2>
+      <p>I started with SOPS and age: encrypted files in git, decrypted by an Argo plugin. Decrypting inside Argo meant patching its repo server to carry the KSOPS plugin, and rotating any value meant re-encrypting a file and committing it. I moved to OpenBao (the open-source Vault fork) and the External Secrets Operator, one app at a time, and retired SOPS in November 2026.</p>
+      <p>OpenBao runs in its own LXC, deliberately <em>outside</em> k3s. If the cluster dies, the secrets I need to rebuild it are not inside it. It is also never behind the Cloudflare tunnel.</p>
+      <p>Secret <em>values</em> never touch git, but the key <em>names</em> do, on purpose: CI checks every <code>secretKeyRef</code> against them. One gotcha: External Secrets writes nothing until every key it lists exists, so one missing key freezes that app's whole Secret. New keys go into OpenBao before the merge, not after.</p>
+
+      <h2>4. Private by default</h2>
+      <p>Every app is <code>&lt;app&gt;.williampring.ca</code>, and one wildcard DNS record points at the master's Tailscale address. Off the tailnet, those names resolve to an address you can't reach. Certificates still work because cert-manager proves ownership with DNS records, not inbound HTTP. There are no port forwards on my router.</p>
+      <p>Three hosts are public on purpose, through a Cloudflare tunnel: Immich share links, the iOS push relay, and Argo CD, which sits behind Cloudflare Access with an email code. Its <code>/healthz</code> path is the one exception, so the uptime checker can reach it. All of that (Access apps, the wildcard record, the tunnel and its routes) is OpenTofu code with encrypted state, applied by hand, never from CI.</p>
+
+      <h2>5. Write the rules down, then make CI enforce them</h2>
+      <p>The repo has a conventions file that both people and AI tools read before changing anything. Rules nobody checks rot, so CI renders every app (Helm charts included), validates the output with kubeconform, lints the YAML, and runs a conventions script for the rules that are perfectly legal YAML but wrong <em>for this repo</em>: an app directory at a depth Argo silently ignores, two services on the same NodePort, an image without a pinned tag, a <code>secretKeyRef</code> pointing at a key no secret declares, an Ingress without TLS, and a container with no readiness probe.</p>
+      <p>This mattered more than I expected once I started using AI coding tools on the repo. A written rule plus a failing check is much better at stopping a confident mistake than a rule in my head.</p>
+
+      <h2>The outage: a 502 I wrote myself</h2>
+      <p>In December 2026 I imported the existing Cloudflare tunnel into OpenTofu. The dashboard config had been built by hand, and two of its routes had <em>No TLS Verify</em> switched on, because the origin behind them presents a certificate the tunnel can't validate. My code didn't have that setting.</p>
+      <p>The tunnel configuration is one resource that owns the <em>whole</em> list of routes. When I applied, OpenTofu made the dashboard match my code exactly, and those two hosts, Argo CD and the Immich share links, started returning 502 for [X] minutes. [X Did Gatus/Bark alert you, or did you notice by hand?] I turned the setting back on in the dashboard, then modelled it in code as an optional per-route <code>no_tls_verify</code> flag. The push relay was untouched because its route never needed it.</p>
+      <p>The lesson is the one I'd give at work: <strong>after an import, the first plan must be empty.</strong> Any diff means the code doesn't describe reality yet, and applying it isn't adoption, it's a change. [X: what the plan showed, and why you applied anyway.] When I later reorganised the same files, I used <code>moved</code> blocks and didn't apply until the plan read 0 to add, 0 to change, 0 to destroy.</p>
+
+      <h2>What runs on it</h2>
+      <ul>
+        <li><strong>Immich</strong>: photos, replacing [X Google Photos / iCloud].</li>
+        <li><strong>Navidrome</strong>: my music library, streamed to my phone.</li>
+        <li><strong>Kavita</strong> and <strong>Calibre-Web</strong>: manga, comics and ebooks.</li>
+        <li><strong>SearXNG</strong>: private search.</li>
+        <li><strong>Prometheus, Loki, Grafana, Gatus</strong>: metrics, logs and uptime, with alerts pushed to my phone.</li>
       </ul>
 
-      <h2>Monitoring</h2>
-      <p><!-- TODO: Grafana / Prometheus / alerts. A good place to connect home and work: same observability habits you use with Dynatrace and Grafana at work. --></p>
+      <h2>What I'd do differently</h2>
+      <p>[X] Start with external secrets on day one instead of migrating nine apps later.</p>
+      <p>[X] Decide the public/private boundary before the first app, not after the third.</p>
+      <p>[X] Your own lesson here.</p>
 
-      <h2>Backups and Security</h2>
-      <p><!-- TODO: 3-2-1 backups, restore testing, updates, secrets, threat model. --></p>
-
-      <h2>What I'd Do Differently</h2>
-      <p><!-- TODO: Mistakes and lessons. These sections are what people actually share. --></p>
-
-      <h2>What's Next</h2>
-      <p><!-- TODO --></p>
+      <h2>What's next</h2>
+      <p>Single sign-on with passkeys through Pocket ID, Tailscale ACLs so devices only reach what they need, and moving the tunnel connector into the cluster. [X]</p>
 
     </article>
 

@@ -12,5 +12,8 @@
   },
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  // Every non-main branch pushed to GitHub gets its own preview URL on this same Worker:
+  // https://<branch>-personal-website.<account-subdomain>.workers.dev  (main stays live).
+  "preview_urls": true
 }
