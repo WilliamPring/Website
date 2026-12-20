@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>William Pring · Writing</title>
+    <link>https://williampring.ca/writing</link>
+    <atom:link href="https://williampring.ca/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Write-ups on Linux, homelab, hardware, and building things.</description>
+    <language>en-ca</language>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Building a Mechanical Keyboard</title>
+      <link>https://williampring.ca/writing/building-a-mechanical-keyboard</link>
+      <guid isPermaLink="true">https://williampring.ca/writing/building-a-mechanical-keyboard</guid>
+      <pubDate>Fri, 24 Apr 2026 00:00:00 +0000</pubDate>
+      <description>Building two custom mechanical keyboards during COVID — a KBDFANS TOFU 60% and a Mode Sonnet 75% — covering switch modding, stabilizer mods, and learning to solder from scratch.</description>
+    </item>
+    <item>
+      <title>GPU Passthrough: Running Windows at Native Speed Inside Linux</title>
+      <link>https://williampring.ca/writing/gpu-passthrough</link>
+      <guid isPermaLink="true">https://williampring.ca/writing/gpu-passthrough</guid>
+      <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+      <description>How William Pring set up GPU passthrough on Arch Linux to run Windows in a VM with near-native gaming performance, covering IOMMU, vfio-pci, CPU pinning, hugepages, and audio.</description>
+    </item>
+    <item>
+      <title>Building a Mining Rig</title>
+      <link>https://williampring.ca/writing/building-a-mining-rig</link>
+      <guid isPermaLink="true">https://williampring.ca/writing/building-a-mining-rig</guid>
+      <pubDate>Tue, 01 Aug 2017 00:00:00 +0000</pubDate>
+      <description>How William Pring built a 6-GPU cryptocurrency mining rig in 2017 — hardware spec, problems encountered, and how redesigning the case dropped GPU temps by 20°C.</description>
+    </item>
+    <item>
+      <title>My Linux Machine: Arch and i3</title>
+      <link>https://williampring.ca/writing/linux-and-dotfiles</link>
+      <guid isPermaLink="true">https://williampring.ca/writing/linux-and-dotfiles</guid>
+      <pubDate>Thu, 01 Jan 2015 00:00:00 +0000</pubDate>
+      <description>How William Pring got into Linux, why Arch, and the i3 setup he's been running and refining since 2015.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Homelab: Self-Hosting on Hardware I Control · William Pring</title>
+  <meta name="description" content="How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.">
+  <link rel="canonical" href="https://williampring.ca/writing/homelab">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://williampring.ca/writing/homelab">
+  <meta property="og:title" content="My Homelab: Self-Hosting on Hardware I Control · William Pring">
+  <meta property="og:description" content="How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.">
+  <meta property="og:site_name" content="William Pring">
+  <meta property="og:locale" content="en_CA">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <meta property="article:author" content="https://williampring.ca">
+  <meta property="og:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My Homelab: Self-Hosting on Hardware I Control · William Pring">
+  <meta name="twitter:description" content="How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.">
+  <meta name="twitter:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta name="author" content="William Pring">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" type="application/rss+xml" title="William Pring · Writing" href="https://williampring.ca/feed.xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/fav/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fav/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fav/favicon-16x16.png">
+  <link rel="icon" href="/images/fav/favicon.ico">
+  <link rel="manifest" href="/images/fav/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "My Homelab: Self-Hosting on Hardware I Control",
+    "description": "How William Pring runs a homelab: hardware, hypervisor, networking, self-hosted services, monitoring, and backups, built for privacy and control.",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "image": "https://williampring.ca/images/og/default.jpg",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://williampring.ca/writing/homelab" },
+    "inLanguage": "en-CA",
+    "url": "https://williampring.ca/writing/homelab",
+    "author": { "@type": "Person", "name": "William Pring", "url": "https://williampring.ca" },
+    "publisher": { "@type": "Person", "name": "William Pring", "url": "https://williampring.ca" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "William Pring", "item": "https://williampring.ca/" },
+      { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://williampring.ca/writing" },
+      { "@type": "ListItem", "position": 3, "name": "My Homelab: Self-Hosting on Hardware I Control", "item": "https://williampring.ca/writing/homelab" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <main id="content">
+    <nav class="breadcrumb">
+      <a href="/">William Pring</a> <span>/</span> <a href="/writing">Writing</a> <span>/</span> My Homelab: Self-Hosting on Hardware I Control
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <h1>My Homelab: Self-Hosting on Hardware I Control</h1>
+        <p class="article-meta"><span>Ongoing</span><span>READ_TIME</span></p>
+      </header>
+
+      <!-- TODO: Replace every TODO block, then run tools/publish-post.sh homelab.
+           Keep the voice of the other write-ups: first person, plain, "why" before "how". -->
+
+      <p><!-- TODO intro: why a homelab at all? Tie back to the theme of the site: knowing exactly what's running, not trusting someone else's cloud with your data. 2–3 short paragraphs. --></p>
+
+      <h2>Why Run One</h2>
+      <p><!-- TODO: What problem it solves for you (privacy, learning, replacing subscriptions, a place to break things that isn't production). --></p>
+
+      <h2>Hardware</h2>
+      <table class="spec-table">
+        <tr><td>Host</td><td><!-- TODO e.g. mini PC / rack server / old desktop --></td></tr>
+        <tr><td>CPU / RAM</td><td><!-- TODO --></td></tr>
+        <tr><td>Storage</td><td><!-- TODO disks, RAID / ZFS layout --></td></tr>
+        <tr><td>Network</td><td><!-- TODO router, switch, access points --></td></tr>
+        <tr><td>Power</td><td><!-- TODO UPS, idle wattage --></td></tr>
+      </table>
+      <!-- TODO photo: put it in images/, run cwebp to make a .webp, then use:
+      <figure>
+        <picture>
+          <source srcset="/images/homelab-rack.webp" type="image/webp">
+          <img src="/images/homelab-rack.jpg" alt="DESCRIBE THE PHOTO" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Caption.</figcaption>
+      </figure> -->
+
+      <h2>Hypervisor and Layout</h2>
+      <p><!-- TODO: Proxmox / KVM / bare-metal Docker? VMs vs containers and why. Link the GPU passthrough write-up if relevant: <a href="/writing/gpu-passthrough">GPU passthrough</a>. --></p>
+
+      <h2>Networking</h2>
+      <p><!-- TODO: VLANs, DNS (Pi-hole / AdGuard / Unbound), reverse proxy, remote access (WireGuard / Tailscale), what is and isn't exposed to the internet. --></p>
+
+      <h2>What Runs On It</h2>
+      <ul>
+        <li><!-- TODO service — what it replaces --></li>
+        <li><!-- TODO --></li>
+        <li><!-- TODO --></li>
+      </ul>
+
+      <h2>Monitoring</h2>
+      <p><!-- TODO: Grafana / Prometheus / alerts. A good place to connect home and work: same observability habits you use with Dynatrace and Grafana at work. --></p>
+
+      <h2>Backups and Security</h2>
+      <p><!-- TODO: 3-2-1 backups, restore testing, updates, secrets, threat model. --></p>
+
+      <h2>What I'd Do Differently</h2>
+      <p><!-- TODO: Mistakes and lessons. These sections are what people actually share. --></p>
+
+      <h2>What's Next</h2>
+      <p><!-- TODO --></p>
+
+    </article>
+
+    <footer class="article-footer">
+      <a href="/writing">← Writing</a>
+    </footer>
+  </main>
+
+  <footer>
+    <p>William Pring · Greater Toronto Area · <a href="mailto:contact@williampring.ca">contact@williampring.ca</a> · <a href="/feed.xml">RSS</a></p>
+  </footer>
+</body>
+</html>

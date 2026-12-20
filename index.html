@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>William Pring - Tech Lead &amp; Backend Engineer</title>
-  <meta name="description" content="Tech Lead at TELUS Digital building backend systems for 200k+ users. Nine years in distributed systems and microservices, based in the Greater Toronto Area.">
+  <title>William Pring - Tech Lead, Backend &amp; Platform Architecture</title>
+  <meta name="description" content="Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.">
   <link rel="canonical" href="https://williampring.ca/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://williampring.ca/">
-  <meta property="og:title" content="William Pring - Tech Lead &amp; Backend Engineer">
-  <meta property="og:description" content="Tech Lead at TELUS Digital building backend systems for 200k+ users. Nine years in distributed systems and microservices, based in the Greater Toronto Area.">
+  <meta property="og:title" content="William Pring - Tech Lead, Backend &amp; Platform Architecture">
+  <meta property="og:description" content="Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.">
   <meta property="og:site_name" content="William Pring">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="William Pring - Tech Lead &amp; Backend Engineer">
-  <meta name="twitter:description" content="Tech Lead at TELUS Digital building backend systems for 200k+ users. Nine years in distributed systems and microservices, based in the Greater Toronto Area.">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="William Pring, Tech Lead and backend engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta name="twitter:title" content="William Pring - Tech Lead, Backend &amp; Platform Architecture">
+  <meta name="twitter:description" content="Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.">
+  <meta name="author" content="William Pring">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" type="application/rss+xml" title="William Pring · Writing" href="https://williampring.ca/feed.xml">
   <link rel="stylesheet" href="style.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/fav/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/fav/favicon-32x32.png">
@@ -26,9 +36,11 @@
     "@type": "Person",
     "name": "William Pring",
     "url": "https://williampring.ca",
+    "image": "https://williampring.ca/images/fav/android-chrome-512x512.png",
+    "email": "mailto:contact@williampring.ca",
     "jobTitle": "Tech Lead",
-    "description": "Tech Lead at TELUS Digital building backend systems for 200k+ users. Nine years in distributed systems and microservices, based in the Greater Toronto Area.",
-    "knowsAbout": ["Backend Systems", "Microservices", "API Design", "Distributed Systems", "Google Cloud Platform", "Technical Leadership", "Software Architecture", "Linux", "Privacy", "Security"],
+    "description": "Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.",
+    "knowsAbout": ["Backend Systems", "Microservices", "API Design", "Distributed Systems", "Google Cloud Platform", "Kubernetes", "NestJS", "Platform Engineering", "Technical Leadership", "Software Architecture", "Linux", "Privacy", "Security", "Observability", "Dynatrace", "Grafana", "Homelab", "Virtualization"],
     "worksFor": { "@type": "Organization", "name": "TELUS Digital", "url": "https://www.telus.com/en/digital" },
     "address": { "@type": "PostalAddress", "addressRegion": "Greater Toronto Area", "addressCountry": "CA" },
     "sameAs": [
@@ -39,14 +51,17 @@
   </script>
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <main id="content">
     <header>
       <h1>William Pring</h1>
-      <p>Curious by default. I build distributed systems and keep evolving how I do it. I run Linux, think seriously about personal security, and prefer software that doesn't assume you trust it.</p>
+      <p>Curious by default. I build distributed systems and keep evolving how I do it. I run Linux, think seriously about personal security, and prefer software that doesn't assume you trust it. Lately that means platform architecture: designing the API platform behind the My TELUS app and migrating it off a legacy BFF without breaking anyone.</p>
       <nav>
         <a href="https://github.com/WilliamPring" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/william-pring/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#toolbox">Toolbox</a>
         <a href="writing">Writing</a>
       </nav>
     </header>
@@ -63,11 +78,14 @@
             <p class="tl-role">Tech Lead · Mar 2023–present · Remote</p>
             <p class="tl-role tl-role--prev">Senior Back End Engineer · 2022–2023 · Toronto</p>
             <ul class="tl-bullets">
-              <li>Led architecture and delivery of backend systems serving 200k+ users and 2M+ daily requests.</li>
-              <li>Replaced a legacy monolith with a modular microservices backend, improving crash-free rates from 90% to 99.4%.</li>
-              <li>Designed an API versioning strategy that made breaking changes safe to ship across a multi-team codebase.</li>
-              <li>Cut API latency through targeted caching across high-traffic endpoints.</li>
-              <li>Owned GCP infrastructure and CI/CD pipelines; mentored engineers across the team.</li>
+              <li>Architected and bootstrapped a NestJS/Nx API platform to replace the legacy Express BFF behind the My TELUS app (200k+ users, 2M+ daily requests): independently deployed domain services, shared libraries, and path-based edge routing.</li>
+              <li>Led the route-by-route migration from a full audit of 100+ legacy endpoints across 24 domains, sequenced by risk, retiring routes with no consumers instead of porting them.</li>
+              <li>Helped lift the iOS App Store rating from 3.2 to 4.5 and the app's crash-free rate from 90% to 99.4% through backend reliability work.</li>
+              <li>Replatformed the legacy BFF from OpenShift to GKE, replacing Jenkins and New Relic with modern CI/CD and Terraform-managed Dynatrace monitoring.</li>
+              <li>Built observability with Dynatrace and Grafana: tracing, dashboards, and per-domain alert ownership routed to the right on-call squad.</li>
+              <li>Sized autoscaling for 17 production services ahead of a peak-season cutover, using per-request CPU measured in Dynatrace rather than guesswork.</li>
+              <li>Set platform standards: API design guidelines, CODEOWNERS enforced in CI, security scanning, and a reusable recipe other engineers follow to port endpoints.</li>
+              <li>Write design proposals that question the legacy contract instead of porting it 1:1; mentor engineers and use AI-assisted, agentic development day to day.</li>
             </ul>
             <div class="tl-links">
               <a href="https://apps.apple.com/us/app/my-telus/id543953973" target="_blank" rel="noopener">App Store ↗</a>
@@ -166,6 +184,14 @@
       <ul class="project-list">
         <li>
           <div class="project-header">
+            <h3>apptray</h3>
+            <span class="year">2026</span>
+          </div>
+          <p>A window switcher, app launcher and command runner for i3, written in Go with Fyne. Fuzzy search, Alt-Tab-style window switching, search by what an app does, pins and tags, and it learns what you use. Built to replace rofi on my own desktop.</p>
+          <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">github.com/WilliamPring/apptray →</a>
+        </li>
+        <li>
+          <div class="project-header">
             <h3>My Linux Machine</h3>
             <span class="year">2015–present</span>
           </div>
@@ -193,10 +219,65 @@
       </ul>
     </section>
 
+    <section id="writing">
+      <h2>Recent Writing</h2>
+      <ul class="writing-list">
+        <li>
+          <a href="writing/gpu-passthrough">GPU Passthrough to Windows</a>
+          <span class="date">2022–present</span>
+          <p>Running Windows in a VM with near-native GPU performance inside Arch. IOMMU, vfio-pci, CPU pinning, hugepages, and audio.</p>
+        </li>
+        <li>
+          <a href="writing/linux-and-dotfiles">My Linux Machine</a>
+          <span class="date">2015–present</span>
+          <p>Arch, i3, and a decade of configuration. How the setup came together and why.</p>
+        </li>
+        <li>
+          <a href="writing/building-a-mechanical-keyboard">Building a Mechanical Keyboard</a>
+          <span class="date">2019–2020</span>
+          <p>Two custom builds during COVID: switch modding, stabilizer mods, and learning to solder from scratch.</p>
+        </li>
+      </ul>
+      <a class="section-more" href="writing">All writing →</a>
+    </section>
+
+    <section id="toolbox">
+      <h2>Toolbox</h2>
+      <p class="tray-intro">What's in the tray, at work and at home.</p>
+
+      <div class="tray-group">
+        <h3>Work</h3>
+        <ul class="tray">
+          <li><span class="tray-icon" aria-hidden="true">GCP</span><span class="tray-name">Google Cloud</span><span class="tray-role">Infrastructure</span></li>
+          <li><span class="tray-icon" aria-hidden="true">DT</span><span class="tray-name">Dynatrace</span><span class="tray-role">Observability</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Gf</span><span class="tray-name">Grafana</span><span class="tray-role">Dashboards</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Nd</span><span class="tray-name">Node.js</span><span class="tray-role">Services</span></li>
+          <li><span class="tray-icon" aria-hidden="true">CI</span><span class="tray-name">CI/CD</span><span class="tray-role">Pipelines</span></li>
+          <li><span class="tray-icon" aria-hidden="true">AI</span><span class="tray-name">AI tooling</span><span class="tray-role">Agentic dev</span></li>
+        </ul>
+      </div>
+
+      <div class="tray-group">
+        <h3>Desktop</h3>
+        <ul class="tray">
+          <li><span class="tray-icon" aria-hidden="true">A</span><span class="tray-name">Arch Linux</span><span class="tray-role">Host OS</span></li>
+          <li><span class="tray-icon" aria-hidden="true">i3</span><span class="tray-name">i3</span><span class="tray-role">Window manager</span></li>
+          <li><span class="tray-icon" aria-hidden="true">at</span><span class="tray-name">apptray</span><span class="tray-role">Launcher (mine)</span></li>
+          <li><span class="tray-icon" aria-hidden="true">&gt;_</span><span class="tray-name">Kitty</span><span class="tray-role">Terminal</span></li>
+          <li><span class="tray-icon" aria-hidden="true">zsh</span><span class="tray-name">Zsh + Starship</span><span class="tray-role">Shell</span></li>
+          <li><span class="tray-icon" aria-hidden="true">tm</span><span class="tray-name">Tmux</span><span class="tray-role">Multiplexer</span></li>
+          <li><span class="tray-icon" aria-hidden="true">vi</span><span class="tray-name">Vim</span><span class="tray-role">Editor</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Yz</span><span class="tray-name">Yazi</span><span class="tray-role">Files</span></li>
+          <li><span class="tray-icon" aria-hidden="true">PW</span><span class="tray-name">PipeWire</span><span class="tray-role">Audio</span></li>
+          <li><span class="tray-icon" aria-hidden="true">VM</span><span class="tray-name">KVM + vfio</span><span class="tray-role">GPU passthrough</span></li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    <p>William Pring · Greater Toronto Area · <a href="mailto:contact@williampring.ca">contact@williampring.ca</a></p>
+    <p>William Pring · Greater Toronto Area · <a href="mailto:contact@williampring.ca">contact@williampring.ca</a> · <a href="/feed.xml">RSS</a></p>
   </footer>
 </body>
 </html>

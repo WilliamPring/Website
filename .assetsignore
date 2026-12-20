@@ -1,2 +1,9 @@
 tools
+drafts
 .gitignore
+.git
+.claude
+.DS_Store
+README.md
+CLAUDE.md
+wrangler.jsonc

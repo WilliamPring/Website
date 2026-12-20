@@ -2,12 +2,29 @@
    Variables
    ---------------------------------------- */
 :root {
+  color-scheme: light dark;
+  --bg:         #ffffff;
+  --surface:    #f4f4f4;
   --text:       #111111;
   --muted:      #555555;
   --accent:     #0057b8;
   --border:     #e2e2e2;
+  --dot:        #aaaaaa;
   --max-width:  680px;
   --font:       -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono:       ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:       #0f1115;
+    --surface:  #1a1d23;
+    --text:     #e8e8e8;
+    --muted:    #a3a8b1;
+    --accent:   #6aa9ff;
+    --border:   #2a2e36;
+    --dot:      #5a606b;
+  }
 }
 
 /* ----------------------------------------
@@ -24,7 +41,7 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   color: var(--text);
-  background: #ffffff;
+  background: var(--bg);
   padding: 2.5rem 1.5rem 4rem;
 }
 
@@ -40,6 +57,37 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.4rem 0.8rem;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 
 /* ----------------------------------------
@@ -72,7 +120,8 @@ header p {
 
 nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 
 nav a {
@@ -185,8 +234,8 @@ section h2 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fff;
-  border: 1.5px solid #aaa;
+  background: var(--bg);
+  border: 1.5px solid var(--dot);
   margin: 0.22rem auto 0;
   position: relative;
   z-index: 1;
@@ -338,6 +387,93 @@ section h2 {
 }
 
 /* ----------------------------------------
+   Section footer link (e.g. "All writing →")
+   ---------------------------------------- */
+.section-more {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+/* ----------------------------------------
+   Toolbox tray (dock-style grid of tools)
+   ---------------------------------------- */
+.tray-intro {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: -0.75rem 0 1.5rem;
+}
+
+.tray-group + .tray-group {
+  margin-top: 1.5rem;
+}
+
+.tray-group h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.tray {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: 0.5rem;
+  padding: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tray li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.4rem 0.55rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.tray li:hover {
+  background: var(--bg);
+  transform: translateY(-2px);
+}
+
+.tray-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tray li:hover .tray-icon {
+  border-color: var(--accent);
+}
+
+.tray-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.tray-role {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+/* ----------------------------------------
    Footer
    ---------------------------------------- */
 footer {
@@ -352,10 +488,19 @@ footer p {
   color: var(--muted);
 }
 
+footer p a {
+  color: var(--muted);
+}
+
+footer p a:hover {
+  color: var(--accent);
+}
+
 /* ----------------------------------------
    Article / Write-up pages
    ---------------------------------------- */
 .breadcrumb {
+  display: block;
   font-size: 0.8rem;
   color: var(--muted);
   margin-bottom: 2.5rem;
@@ -379,6 +524,7 @@ article {
 }
 
 .article-header {
+  padding-bottom: 0;
   margin-bottom: 2rem;
 }
 
@@ -391,6 +537,11 @@ article {
 .article-meta {
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.article-meta span + span::before {
+  content: "·";
+  margin: 0 0.4rem;
 }
 
 article h2 {
@@ -422,16 +573,16 @@ article a {
 }
 
 code {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.85em;
-  background: #f4f4f4;
+  background: var(--surface);
   padding: 0.1em 0.35em;
   border-radius: 3px;
   color: var(--text);
 }
 
 pre {
-  background: #f4f4f4;
+  background: var(--surface);
   border-radius: 4px;
   padding: 1rem 1.1rem;
   overflow-x: auto;
@@ -445,6 +596,24 @@ pre code {
   line-height: 1.6;
 }
 
+article p a,
+article li a {
+  display: inline;
+  font-size: inherit;
+  margin: 0;
+}
+
+article ul,
+article ol {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 1rem 1.25rem;
+}
+
+article li {
+  margin-bottom: 0.35rem;
+}
+
 article p strong {
   color: var(--text);
   font-weight: 600;
@@ -452,6 +621,10 @@ article p strong {
 
 figure {
   margin: 1.75rem 0;
+}
+
+figure picture {
+  display: block;
 }
 
 figure img {

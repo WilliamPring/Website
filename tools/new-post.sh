@@ -1,21 +1,32 @@
 #!/usr/bin/env bash
-set -e
+# Create a new write-up as a DRAFT in drafts/ (never deployed: see .assetsignore).
+# Publish it later with: tools/publish-post.sh <slug>
+#
+# Usage:
+#   tools/new-post.sh                                   # interactive
+#   tools/new-post.sh <slug> "<Title>" "<Description>" "<Display date>"
+set -euo pipefail
 
 SITE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-echo "New writing piece"
-echo "-----------------"
-read -rp "Title (e.g. My Post Title): " TITLE
-read -rp "Slug (e.g. my-post-title): " SLUG
-read -rp "Description (one sentence for meta/listing): " DESCRIPTION
-read -rp "Display date (e.g. Apr 2026): " DISPLAY_DATE
+if [ $# -ge 4 ]; then
+  SLUG="$1"; TITLE="$2"; DESCRIPTION="$3"; DISPLAY_DATE="$4"
+else
+  echo "New writing piece (saved as a draft)"
+  echo "------------------------------------"
+  read -rp "Title (e.g. My Post Title): " TITLE
+  read -rp "Slug (e.g. my-post-title): " SLUG
+  read -rp "Description (one sentence, ~150 chars, for search results): " DESCRIPTION
+  read -rp "Display date (e.g. Jan 2027): " DISPLAY_DATE
+fi
 
 TODAY=$(date +%Y-%m-%d)
-FILE="$SITE_ROOT/writing/${SLUG}.html"
-URL="https://williampring.ca/writing/${SLUG}.html"
+URL="https://williampring.ca/writing/${SLUG}"
+FILE="$SITE_ROOT/drafts/${SLUG}.html"
+mkdir -p "$SITE_ROOT/drafts"
 
-if [ -f "$FILE" ]; then
-  echo "Error: $FILE already exists."
+if [ -f "$FILE" ] || [ -f "$SITE_ROOT/writing/${SLUG}.html" ]; then
+  echo "Error: a post with slug '${SLUG}' already exists." >&2
   exit 1
 fi
 
@@ -33,10 +44,27 @@ cat > "$FILE" << HTMLEOF
   <meta property="og:title" content="${TITLE} · William Pring">
   <meta property="og:description" content="${DESCRIPTION}">
   <meta property="og:site_name" content="William Pring">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="en_CA">
+  <meta property="article:published_time" content="${TODAY}">
+  <meta property="article:modified_time" content="${TODAY}">
+  <meta property="article:author" content="https://williampring.ca">
+  <meta property="og:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${TITLE} · William Pring">
   <meta name="twitter:description" content="${DESCRIPTION}">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="twitter:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta name="author" content="William Pring">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" type="application/rss+xml" title="William Pring · Writing" href="https://williampring.ca/feed.xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/fav/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fav/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fav/favicon-16x16.png">
+  <link rel="icon" href="/images/fav/favicon.ico">
+  <link rel="manifest" href="/images/fav/site.webmanifest">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,6 +72,10 @@ cat > "$FILE" << HTMLEOF
     "headline": "${TITLE}",
     "description": "${DESCRIPTION}",
     "datePublished": "${TODAY}",
+    "dateModified": "${TODAY}",
+    "image": "https://williampring.ca/images/og/default.jpg",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "${URL}" },
+    "inLanguage": "en-CA",
     "url": "${URL}",
     "author": { "@type": "Person", "name": "William Pring", "url": "https://williampring.ca" },
     "publisher": { "@type": "Person", "name": "William Pring", "url": "https://williampring.ca" }
@@ -55,21 +87,23 @@ cat > "$FILE" << HTMLEOF
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "William Pring", "item": "https://williampring.ca/" },
-      { "@type": "ListItem", "position": 2, "name": "${TITLE}", "item": "${URL}" }
+      { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://williampring.ca/writing" },
+      { "@type": "ListItem", "position": 3, "name": "${TITLE}", "item": "${URL}" }
     ]
   }
   </script>
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <main id="content">
     <nav class="breadcrumb">
-      <a href="../">William Pring</a> <span>/</span> Writing
+      <a href="/">William Pring</a> <span>/</span> <a href="/writing">Writing</a> <span>/</span> ${TITLE}
     </nav>
 
     <article>
       <header class="article-header">
         <h1>${TITLE}</h1>
-        <p class="article-meta">${DISPLAY_DATE}</p>
+        <p class="article-meta"><span>${DISPLAY_DATE}</span><span>READ_TIME</span></p>
       </header>
 
       <p>Write your content here.</p>
@@ -77,26 +111,17 @@ cat > "$FILE" << HTMLEOF
     </article>
 
     <footer class="article-footer">
-      <a href="../">← Back</a>
+      <a href="/writing">← Writing</a>
     </footer>
   </main>
+
+  <footer>
+    <p>William Pring · Greater Toronto Area · <a href="mailto:contact@williampring.ca">contact@williampring.ca</a> · <a href="/feed.xml">RSS</a></p>
+  </footer>
 </body>
 </html>
 HTMLEOF
 
-echo "Created $FILE"
-
-# Add to sitemap.xml
-SITEMAP="$SITE_ROOT/sitemap.xml"
-SITEMAP_ENTRY="  <url>\n    <loc>${URL}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>never</changefreq>\n    <priority>0.6</priority>\n  </url>"
-sed -i "s|</urlset>|${SITEMAP_ENTRY}\n</urlset>|" "$SITEMAP"
-echo "Updated sitemap.xml"
-
-# Add to index.html writing list (before the comment placeholder)
-INDEX="$SITE_ROOT/index.html"
-INDEX_ENTRY="        <li>\n          <a href=\"writing\/${SLUG}.html\">${TITLE}<\/a>\n          <span class=\"date\">${DISPLAY_DATE}<\/span>\n          <p>${DESCRIPTION}<\/p>\n        <\/li>"
-sed -i "s|        <!-- Add more write-ups here:|${INDEX_ENTRY}\n        <!-- Add more write-ups here:|" "$INDEX"
-echo "Updated index.html"
-
-echo ""
-echo "Done. Open writing/${SLUG}.html and start writing."
+echo "Created draft: drafts/${SLUG}.html"
+echo "Preview:  npx wrangler dev   (drafts are not served; open the file directly, or temporarily copy it into writing/)"
+echo "Publish:  tools/publish-post.sh ${SLUG}"
