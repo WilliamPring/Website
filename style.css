@@ -118,83 +118,18 @@ header p {
   max-width: 560px;
 }
 
-/* Hero: claim, proof, call to action */
-.hero h1 {
-  font-size: 1.75rem;
-  margin-bottom: 0.15rem;
-}
-
-.hero .hero-role {
-  font-size: 0.9rem;
-  margin-bottom: 1.5rem;
-}
-
-.hero .hero-claim {
-  font-size: 1.3rem;
-  line-height: 1.45;
-  font-weight: 500;
+/* Hero: plain first-person intro, links inline */
+.hero p {
   color: var(--text);
+  font-size: 1.05rem;
   max-width: 600px;
   margin-bottom: 1rem;
 }
 
-.hero .hero-sub {
-  color: var(--text);
-  opacity: 0.85;
-}
-
-.hero-cta {
-  margin: 1.75rem 0 2rem;
-}
-
-.hero .hero-status {
-  font-size: 0.875rem;
-  margin-bottom: 0.75rem;
-}
-
-.hero-status::before {
-  content: "";
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #2ea043;
-  margin-right: 0.5rem;
-  vertical-align: 0.05rem;
-}
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.btn {
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text);
-  transition: border-color 0.15s, color 0.15s;
-}
-
-.btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.btn--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
-}
-
-.btn--primary:hover {
-  color: var(--bg);
-  opacity: 0.9;
+.hero p.hero-links {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
 }
 
 nav {
@@ -784,10 +719,6 @@ figcaption {
 
   .writing-list .date {
     display: none;
-  }
-
-  .hero .hero-claim {
-    font-size: 1.15rem;
   }
 
   .toolbox {
