@@ -6,7 +6,7 @@ Static personal site served by Cloudflare Workers static assets (`wrangler.jsonc
 
 | Path | What |
 |---|---|
-| `index.html` | Home: experience, projects, recent writing, toolbox tray |
+| `index.html` | Home: claim + CTA, selected work, experience, other projects, toolbox |
 | `writing.html` | All write-ups (served at `/writing`) |
 | `writing/*.html` | Articles (served extensionless, e.g. `/writing/gpu-passthrough`) |
 | `drafts/` | Unpublished posts; **never deployed** (`.assetsignore`) |
@@ -37,6 +37,12 @@ cwebp -q 78 images/photo.jpg -o images/photo.webp
 ```
 
 Use `<picture>` with `width`/`height` set (see `writing/building-a-mining-rig.html`).
+
+## Placeholders
+
+Unverified claims are written as `[X]` (numbers, outcomes, availability). `tools/check-placeholders.sh`
+fails while any deployed page still has one; `tools/publish-post.sh` refuses a draft that has one.
+Run the check before every push.
 
 ## Local preview
 

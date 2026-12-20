@@ -23,6 +23,8 @@ today = date.today().isoformat()
 
 if "<!-- TODO" in s:
     print("Warning: draft still contains <!-- TODO comments.", file=sys.stderr)
+if "[X" in s:
+    sys.exit("Refusing to publish: the draft still has [X] placeholders.")
 
 # Publish date = today
 s = re.sub(r'("datePublished"|"dateModified"): "[^"]+"', lambda m: f'{m.group(1)}: "{today}"', s)
@@ -40,7 +42,7 @@ title = re.search(r'"headline": "([^"]+)"', s).group(1)
 desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
 when = re.search(r'<p class="article-meta"><span>(.*?)</span>', s).group(1)
 entry = (f'        <!-- new-post:insert -->\n        <li>\n          <a href="writing/{slug}">{title}</a>\n'
-         f'          <span class="date">{when}</span>\n          <p>{desc}</p>\n        </li>\n')
+         f'          <span class="date">{when} · {mins} min</span>\n          <p>{desc}</p>\n        </li>\n')
 w = open(index, encoding="utf-8").read()
 assert "        <!-- new-post:insert -->\n" in w, "marker missing in writing.html"
 w = w.replace("        <!-- new-post:insert -->\n", entry, 1)

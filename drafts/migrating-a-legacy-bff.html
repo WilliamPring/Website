@@ -92,23 +92,27 @@
       <p>The migration started with an audit of every legacy route, more than a hundred across two dozen domains, each marked migrated, partial, not migrated or new. The backlog is ordered by domain with a reason for each position.</p>
       <p>One rule saved real time: a route with no callers in the current app is not migrated. A port is a chance to delete API surface, not just copy it.</p>
       <p>I also wrote a worked recipe for porting an endpoint so the rest of the team could move routes consistently without me in every review.</p>
-      <!-- TODO: what parity checks did you rely on (Bruno tests, mocks, comparing responses)? One paragraph. -->
+      <p>[X Parity: how you proved a migrated route behaved the same. e.g. Bruno collections run against both BFFs, recorded mocks, comparing responses for the same account, a canary percentage at the edge. One paragraph.]</p>
 
       <h2>Redesign, Don't Port</h2>
-      <p><!-- TODO: The account-info redesign proposal: why the app's start-up data call deserved a clean-slate design instead of a 1:1 port. Keep it at the level of the principle and the trade-offs. --></p>
+      <p>The app makes one large call at start-up to load the account and everything hanging off it. Porting it 1:1 would have carried over [X what was wrong with it: e.g. fields nothing reads, N sequential upstream calls, one slow upstream blocking the whole screen].</p>
+      <p>Instead I wrote a proposal for a clean-slate design: [X the shape: e.g. split by what the first screen needs vs. what can load later, cache per account, fail per section instead of all-or-nothing]. The trade-off was [X: e.g. an app change and a longer dual-running period] in exchange for [X: e.g. a faster first screen and fewer upstream calls].</p>
+      <p>The principle I'd reuse anywhere: a migration is the cheapest moment you'll ever get to question a contract. [X Outcome, if it shipped.]</p>
 
       <h2>Sizing for Peak Season</h2>
       <p>Before the busiest stretch of the year, I sized autoscaling for every production domain service from measured CPU per request in Dynatrace instead of copying the legacy numbers. Each target applied explicit factors for cutover traffic, seasonality and load we had not tested. Doing the maths exposed misconfigured requests and autoscalers that would otherwise have surfaced under load.</p>
       <p>A smaller fix from the same review: cache reconnects now back off exponentially with a cap, instead of piling reconnect attempts onto live requests during a failover.</p>
 
       <h2>Observability and Ownership</h2>
-      <p>Each domain service reports to Dynatrace, and alerts route to the squad that owns the domain rather than to a shared inbox. I wrote the guide squads use to get their services tagged and on-call routing set up. <!-- TODO: add the Grafana side. --></p>
+      <p>Each domain service reports to Dynatrace, and alerts route to the squad that owns the domain rather than to a shared inbox. I wrote the guide squads use to get their services tagged and on-call routing set up. [X Grafana: what lives there vs. Dynatrace, e.g. edge (Kong) access logs per route, so old and new BFF traffic can be compared side by side.]</p>
 
       <h2>Standards That Outlast Me</h2>
       <p>API design guidelines, CODEOWNERS enforced by a CI check, a PR template, security scanning and pinned dependencies. None of it is exciting. All of it is why the platform stays consistent as more engineers contribute.</p>
 
       <h2>What I'd Do Differently</h2>
-      <p><!-- TODO: The most valuable section. Honest lessons: what you'd decide earlier, what took longer than expected. --></p>
+      <p>[X] Publish the audit and the order earlier: [X why it would have helped].</p>
+      <p>[X] Decide parity criteria before the first route, not per route.</p>
+      <p>[X] Something that took longer than expected, and why.</p>
 
     </article>
 

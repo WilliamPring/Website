@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>William Pring - Tech Lead, Backend &amp; Platform Architecture</title>
-  <meta name="description" content="Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.">
+  <meta name="description" content="Tech Lead at TELUS Digital. I replace legacy backends without breaking the apps that depend on them: currently the API platform behind My TELUS. Greater Toronto Area.">
   <link rel="canonical" href="https://williampring.ca/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://williampring.ca/">
   <meta property="og:title" content="William Pring - Tech Lead, Backend &amp; Platform Architecture">
-  <meta property="og:description" content="Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.">
+  <meta property="og:description" content="Tech Lead at TELUS Digital. I replace legacy backends without breaking the apps that depend on them: currently the API platform behind My TELUS. Greater Toronto Area.">
   <meta property="og:site_name" content="William Pring">
   <meta property="og:locale" content="en_CA">
   <meta property="og:image" content="https://williampring.ca/images/og/default.jpg">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://williampring.ca/images/og/default.jpg">
   <meta name="twitter:title" content="William Pring - Tech Lead, Backend &amp; Platform Architecture">
-  <meta name="twitter:description" content="Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.">
+  <meta name="twitter:description" content="Tech Lead at TELUS Digital. I replace legacy backends without breaking the apps that depend on them: currently the API platform behind My TELUS. Greater Toronto Area.">
   <meta name="author" content="William Pring">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
@@ -39,7 +39,7 @@
     "image": "https://williampring.ca/images/fav/android-chrome-512x512.png",
     "email": "mailto:contact@williampring.ca",
     "jobTitle": "Tech Lead",
-    "description": "Tech Lead at TELUS Digital architecting the API platform behind the My TELUS app. Nine years in distributed systems, platform migrations, and observability, based in the Greater Toronto Area.",
+    "description": "Tech Lead at TELUS Digital. I replace legacy backends without breaking the apps that depend on them: currently the API platform behind My TELUS. Greater Toronto Area.",
     "knowsAbout": ["Backend Systems", "Microservices", "API Design", "Distributed Systems", "Google Cloud Platform", "Kubernetes", "NestJS", "Platform Engineering", "Technical Leadership", "Software Architecture", "Linux", "Privacy", "Security", "Observability", "Dynatrace", "Grafana", "Homelab", "Virtualization"],
     "worksFor": { "@type": "Organization", "name": "TELUS Digital", "url": "https://www.telus.com/en/digital" },
     "address": { "@type": "PostalAddress", "addressRegion": "Greater Toronto Area", "addressCountry": "CA" },
@@ -53,18 +53,74 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <main id="content">
-    <header>
+    <header class="hero">
       <h1>William Pring</h1>
-      <p>Curious by default. I build distributed systems and keep evolving how I do it. I run Linux, think seriously about personal security, and prefer software that doesn't assume you trust it. Lately that means platform architecture: designing the API platform behind the My TELUS app and migrating it off a legacy BFF without breaking anyone.</p>
-      <nav>
-        <a href="https://github.com/WilliamPring" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/william-pring/" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="hero-role">Tech Lead · Backend &amp; Platform · Greater Toronto Area</p>
+      <!-- [X] Claim + proof: keep the numbers only once TELUS has OK'd them for public use. -->
+      <p class="hero-claim">I replace legacy backends without breaking the app that depends on them. Right now that's the API platform behind My TELUS: 100+ legacy routes audited and moved domain by domain, no big-bang cutover.</p>
+      <p class="hero-sub">Nine years of distributed systems, platform migrations and observability. At home I run a GitOps Kubernetes cluster with the same discipline: pinned, reviewed, and written down.</p>
+      <div class="hero-cta">
+        <!-- [X] Availability: pick one, or delete this line. -->
+        <p class="hero-status">[X] Open to Staff / Principal backend and platform roles · Remote or GTA</p>
+        <div class="hero-links">
+          <a class="btn btn--primary" href="mailto:contact@williampring.ca">Email me</a>
+          <!-- [X] Export the CV as /cv.pdf (strip phone + home address), then this link works. -->
+          <a class="btn" href="/cv.pdf">CV (PDF)</a>
+          <a class="btn" href="https://github.com/WilliamPring" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/william-pring/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#work">Selected work</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#toolbox">Toolbox</a>
         <a href="writing">Writing</a>
       </nav>
     </header>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <ul class="cards">
+        <li class="card">
+          <p class="card-kicker">Work · 2025–present</p>
+          <h3>Migrating a legacy BFF without breaking the app</h3>
+          <p>Designed the NestJS/Nx platform that replaces the Express backend-for-frontend behind My TELUS, then moved it route by route: a full audit, routes with no callers deleted instead of ported, edge routing so each move is a config change.</p>
+          <p class="card-result">Result: [X] of [X] routes on the new platform · [X] incidents from the cutover · iOS rating 3.2 → 4.5</p>
+          <div class="project-links">
+            <!-- [X] drafts/ is not deployed: this link 404s until you run tools/publish-post.sh migrating-a-legacy-bff -->
+            <a href="writing/migrating-a-legacy-bff">Write-up (soon)</a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card-kicker">Personal · 2026–present</p>
+          <h3>A homelab run like production</h3>
+          <p>k3s on Proxmox, every app deployed by Argo CD from git. Updates auto-merge only for apps that can roll back; databases and cluster plumbing stay manual. Secrets in OpenBao, Cloudflare in OpenTofu, a CI check that enforces the repo's own rules.</p>
+          <p class="card-result">Result: [X] apps · [X] nodes · [X] commits · rebuilt from zero in [X] hours</p>
+          <div class="project-links">
+            <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">Code ↗</a>
+            <!-- [X] drafts/ is not deployed: this link 404s until you run tools/publish-post.sh homelab -->
+            <a href="writing/homelab">Write-up (soon)</a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card-kicker">Personal · 2026</p>
+          <h3>apptray: a launcher I use every day</h3>
+          <p>A window switcher, launcher and command runner for i3, in Go with Fyne. It replaced rofi on my desktop: fuzzy search, Alt-Tab switching, search by what an app does, and ranking that learns from use.</p>
+          <!-- [X] Add a screenshot or short GIF: images/apptray.webp + .png, ≤1600px, then uncomment.
+          <figure class="card-media">
+            <picture>
+              <source srcset="/images/apptray.webp" type="image/webp">
+              <img src="/images/apptray.png" alt="apptray showing fuzzy search results over an i3 desktop" width="1200" height="750" loading="lazy" decoding="async">
+            </picture>
+          </figure> -->
+          <p class="card-result">Result: [X] launches a day · [X] ms to first result</p>
+          <div class="project-links">
+            <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+      </ul>
+    </section>
 
     <section id="experience">
       <h2>Experience</h2>
@@ -77,15 +133,16 @@
             <p class="tl-company" data-years="2022–present">TELUS Digital <span class="tl-badge">current</span></p>
             <p class="tl-role">Tech Lead · Mar 2023–present · Remote</p>
             <p class="tl-role tl-role--prev">Senior Back End Engineer · 2022–2023 · Toronto</p>
+            <!-- [X] Get public sign-off on every TELUS number below before pushing. -->
             <ul class="tl-bullets">
-              <li>Architected and bootstrapped a NestJS/Nx API platform to replace the legacy Express BFF behind the My TELUS app (200k+ users, 2M+ daily requests): independently deployed domain services, shared libraries, and path-based edge routing.</li>
-              <li>Led the route-by-route migration from a full audit of 100+ legacy endpoints across 24 domains, sequenced by risk, retiring routes with no consumers instead of porting them.</li>
-              <li>Helped lift the iOS App Store rating from 3.2 to 4.5 and the app's crash-free rate from 90% to 99.4% through backend reliability work.</li>
-              <li>Replatformed the legacy BFF from OpenShift to GKE, replacing Jenkins and New Relic with modern CI/CD and Terraform-managed Dynatrace monitoring.</li>
-              <li>Built observability with Dynatrace and Grafana: tracing, dashboards, and per-domain alert ownership routed to the right on-call squad.</li>
-              <li>Sized autoscaling for 17 production services ahead of a peak-season cutover, using per-request CPU measured in Dynatrace rather than guesswork.</li>
-              <li>Set platform standards: API design guidelines, CODEOWNERS enforced in CI, security scanning, and a reusable recipe other engineers follow to port endpoints.</li>
-              <li>Write design proposals that question the legacy contract instead of porting it 1:1; mentor engineers and use AI-assisted, agentic development day to day.</li>
+              <li>Architected a NestJS/Nx API platform to replace the legacy Express BFF behind the My TELUS app (200k+ users, 2M+ daily requests): one deployable service per domain, shared libraries, path-based edge routing.</li>
+              <li>Audited 100+ legacy endpoints across 24 domains and led the migration route by route, sequenced by risk; deleted routes with no callers instead of porting them ([X] retired so far).</li>
+              <li>Backend reliability work that contributed to the iOS rating rising from 3.2 to 4.5 and crash-free sessions from 90% to 99.4%.</li>
+              <li>Moved the legacy BFF from OpenShift to GKE and replaced Jenkins and New Relic with [X] CI/CD and Dynatrace managed in Terraform.</li>
+              <li>Sized autoscaling for 17 production services before peak season from CPU per request measured in Dynatrace; found [X] misconfigured autoscalers before they failed under load.</li>
+              <li>Routed alerts to the squad that owns each domain and wrote the setup guide [X] squads now follow.</li>
+              <li>Wrote the API design guidelines, a CI-enforced CODEOWNERS check and the endpoint-porting recipe; [X] engineers have shipped routes with it.</li>
+              <li>Mentor [X] engineers; [X] of them now own a domain end to end.</li>
             </ul>
             <div class="tl-links">
               <a href="https://apps.apple.com/us/app/my-telus/id543953973" target="_blank" rel="noopener">App Store ↗</a>
@@ -103,9 +160,10 @@
             <p class="tl-role tl-role--prev">Associate Back-end Engineer · 2019</p>
             <p class="tl-role tl-role--prev">Application Developer III · 2018–2019</p>
             <ul class="tl-bullets">
-              <li>Built and shipped full-stack features for Manulife's travel insurance product across React, Node.js, and .NET.</li>
-              <li>Owned CI/CD pipelines and security tooling across Azure and PCF, keeping deployments reliable and compliant.</li>
-              <li>Became a go-to code reviewer on the team, helping raise the quality bar and ship faster.</li>
+              <!-- [X] Fill from memory or old performance reviews: one number per bullet beats three adjectives. -->
+              <li>Built [X feature, e.g. the quote / purchase flow] for Manulife's travel insurance site in React, Node.js and .NET, used by [X] customers a year.</li>
+              <li>Owned the CI/CD pipelines on Azure and PCF: cut deploy time from [X] to [X] and added [X security scanning tool] to every build.</li>
+              <li>Reviewed [X]+ pull requests a month; [X concrete change you pushed, e.g. a shared lint/test baseline across N repos].</li>
             </ul>
             <div class="tl-links">
               <a href="https://www.manulife-travel.ca/" target="_blank" rel="noopener">Manulife Travel ↗</a>
@@ -120,8 +178,8 @@
             <p class="tl-company" data-years="2017–2018">Scoolu</p>
             <p class="tl-role">Lead Full Stack Developer · Kitchener</p>
             <ul class="tl-bullets">
-              <li>Shaped architecture and technology decisions as the lead developer on a small founding team.</li>
-              <li>Shipped features end-to-end, from backend to UI, working directly with the founders.</li>
+              <li>Lead developer on a [X]-person founding team: chose [X stack] and built [X core product feature].</li>
+              <li>Shipped [X] end to end with the founders; [X outcome: users, schools, revenue, funding round].</li>
             </ul>
             <div class="tl-links">
               <a href="https://scoolu.com" target="_blank" rel="noopener">View product ↗</a>
@@ -136,8 +194,8 @@
             <p class="tl-company" data-years="2016–2017">My Pro Hero · Accelerator Center, Kitchener</p>
             <p class="tl-role">Lead Full Stack Developer</p>
             <ul class="tl-bullets">
-              <li>Built the product end-to-end as lead developer and managed a junior engineer.</li>
-              <li>Grew the user base through SEO improvements and web analytics.</li>
+              <li>Built [X product] end to end as lead developer and managed one junior engineer.</li>
+              <li>Grew organic traffic from [X] to [X] a month through SEO and analytics work.</li>
             </ul>
           </div>
         </li>
@@ -149,8 +207,8 @@
             <p class="tl-company" data-years="2016–2017">Manulife</p>
             <p class="tl-role">Web Services / Application Developer · Co-op · Toronto</p>
             <ul class="tl-bullets">
-              <li>Designed and maintained REST APIs used across internal tools and external integrations.</li>
-              <li>Implemented payment flows using PayPal and Moneris.</li>
+              <li>Built and maintained [X] REST APIs used by [X internal tools / partners].</li>
+              <li>Implemented PayPal and Moneris payment flows handling [X] transactions a [X month].</li>
             </ul>
           </div>
         </li>
@@ -161,7 +219,7 @@
           <div class="tl-content">
             <p class="tl-company" data-years="2016">D2L</p>
             <p class="tl-role">Courseware Developer · Kitchener</p>
-            <p class="tl-detail">Built interactive courseware modules for D2L's e-learning platform.</p>
+            <p class="tl-detail">Built [X] interactive courseware modules for D2L's e-learning platform, used in [X courses / institutions].</p>
           </div>
         </li>
 
@@ -172,7 +230,7 @@
             <p class="tl-company" data-years="2015–2016">Conestoga College</p>
             <p class="tl-role">Senior Hardware Technician</p>
             <p class="tl-role tl-role--prev">Junior Hardware Technician · 2015</p>
-            <p class="tl-detail">Lab support, PC repair, network cabling. Promoted to Senior within the year.</p>
+            <p class="tl-detail">Lab support, PC repair and network cabling for [X] labs. Promoted to Senior within the year.</p>
           </div>
         </li>
 
@@ -180,28 +238,8 @@
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>Other projects</h2>
       <ul class="project-list">
-        <li>
-          <div class="project-header">
-            <h3>Homelab</h3>
-            <span class="year">2026–present</span>
-          </div>
-          <p>A self-hosted Kubernetes cluster on Proxmox: k3s provisioned with Ansible, apps deployed through Argo CD GitOps, Cloudflare managed with OpenTofu, and Grafana, Prometheus and Loki watching all of it. Photos, music, books and private search on hardware I control, reachable over Tailscale with real HTTPS.</p>
-          <div class="project-links">
-            <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </li>
-        <li>
-          <div class="project-header">
-            <h3>apptray</h3>
-            <span class="year">2026</span>
-          </div>
-          <p>A window switcher, app launcher and command runner for i3, written in Go with Fyne. Fuzzy search, Alt-Tab-style window switching, search by what an app does, pins and tags, and it learns what you use. Built to replace rofi on my own desktop.</p>
-          <div class="project-links">
-            <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </li>
         <li>
           <div class="project-header">
             <h3>My Linux Machine</h3>
@@ -249,63 +287,16 @@
 
     <section id="toolbox">
       <h2>Toolbox</h2>
-      <p class="tray-intro">What's in the tray: at work, on my desk, and running in the closet.</p>
-
-      <div class="tray-group">
-        <h3>Work</h3>
-        <ul class="tray">
-          <li><span class="tray-icon" aria-hidden="true">GCP</span><span class="tray-name">Google Cloud</span><span class="tray-role">Infrastructure</span></li>
-          <li><span class="tray-icon" aria-hidden="true">DT</span><span class="tray-name">Dynatrace</span><span class="tray-role">Observability</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Gf</span><span class="tray-name">Grafana</span><span class="tray-role">Dashboards</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Nd</span><span class="tray-name">Node.js</span><span class="tray-role">Services</span></li>
-          <li><span class="tray-icon" aria-hidden="true">CI</span><span class="tray-name">CI/CD</span><span class="tray-role">Pipelines</span></li>
-          <li><span class="tray-icon" aria-hidden="true">AI</span><span class="tray-name">AI tooling</span><span class="tray-role">Agentic dev</span></li>
-        </ul>
-      </div>
-
-      <div class="tray-group">
-        <h3>Desktop</h3>
-        <ul class="tray">
-          <li><span class="tray-icon" aria-hidden="true">A</span><span class="tray-name">Arch Linux</span><span class="tray-role">Host OS</span></li>
-          <li><span class="tray-icon" aria-hidden="true">i3</span><span class="tray-name">i3</span><span class="tray-role">Window manager</span></li>
-          <li><span class="tray-icon" aria-hidden="true">at</span><span class="tray-name">apptray</span><span class="tray-role">Launcher (mine)</span></li>
-          <li><span class="tray-icon" aria-hidden="true">&gt;_</span><span class="tray-name">Kitty</span><span class="tray-role">Terminal</span></li>
-          <li><span class="tray-icon" aria-hidden="true">zsh</span><span class="tray-name">Zsh + Starship</span><span class="tray-role">Shell</span></li>
-          <li><span class="tray-icon" aria-hidden="true">tm</span><span class="tray-name">Tmux</span><span class="tray-role">Multiplexer</span></li>
-          <li><span class="tray-icon" aria-hidden="true">vi</span><span class="tray-name">Vim</span><span class="tray-role">Editor</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Yz</span><span class="tray-name">Yazi</span><span class="tray-role">Files</span></li>
-          <li><span class="tray-icon" aria-hidden="true">PW</span><span class="tray-name">PipeWire</span><span class="tray-role">Audio</span></li>
-          <li><span class="tray-icon" aria-hidden="true">VM</span><span class="tray-name">KVM + vfio</span><span class="tray-role">GPU passthrough</span></li>
-        </ul>
-      </div>
-
-      <div class="tray-group">
-        <h3>Homelab platform</h3>
-        <ul class="tray">
-          <li><span class="tray-icon" aria-hidden="true">PVE</span><span class="tray-name">Proxmox</span><span class="tray-role">Hypervisor</span></li>
-          <li><span class="tray-icon" aria-hidden="true">k3s</span><span class="tray-name">k3s</span><span class="tray-role">Kubernetes</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Ar</span><span class="tray-name">Argo CD</span><span class="tray-role">GitOps</span></li>
-          <li><span class="tray-icon" aria-hidden="true">An</span><span class="tray-name">Ansible</span><span class="tray-role">Provisioning</span></li>
-          <li><span class="tray-icon" aria-hidden="true">tf</span><span class="tray-name">OpenTofu</span><span class="tray-role">Cloudflare as code</span></li>
-          <li><span class="tray-icon" aria-hidden="true">TS</span><span class="tray-name">Tailscale</span><span class="tray-role">Mesh VPN</span></li>
-          <li><span class="tray-icon" aria-hidden="true">cm</span><span class="tray-name">cert-manager</span><span class="tray-role">TLS</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Gf</span><span class="tray-name">Grafana stack</span><span class="tray-role">Metrics &amp; logs</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Gt</span><span class="tray-name">Gatus</span><span class="tray-role">Uptime</span></li>
-        </ul>
-      </div>
-
-      <div class="tray-group">
-        <h3>Self-hosted</h3>
-        <ul class="tray">
-          <li><span class="tray-icon" aria-hidden="true">Im</span><span class="tray-name">Immich</span><span class="tray-role">Photos</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Nv</span><span class="tray-name">Navidrome</span><span class="tray-role">Music</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Kv</span><span class="tray-name">Kavita</span><span class="tray-role">Manga &amp; comics</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Cw</span><span class="tray-name">Calibre-Web</span><span class="tray-role">Ebooks</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Sx</span><span class="tray-name">SearXNG</span><span class="tray-role">Private search</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Kk</span><span class="tray-name">Karakeep</span><span class="tray-role">Bookmarks</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Ac</span><span class="tray-name">Actual</span><span class="tray-role">Budget</span></li>
-        </ul>
-      </div>
+      <dl class="toolbox">
+        <dt>Work</dt>
+        <dd>TypeScript, NestJS, Node.js, Nx · Google Cloud (GKE) · Dynatrace, Grafana · Terraform · CI/CD</dd>
+        <dt>Homelab</dt>
+        <dd>Proxmox, k3s, Argo CD, Ansible, OpenTofu · OpenBao + External Secrets · Tailscale, Cloudflare · Prometheus, Loki, Gatus</dd>
+        <dt>Self-hosted</dt>
+        <dd>Immich, Navidrome, Kavita, Calibre-Web, SearXNG</dd>
+        <dt>Desktop</dt>
+        <dd>Arch, i3, apptray (mine), Kitty, Zsh, Tmux, Vim · KVM + vfio GPU passthrough</dd>
+      </dl>
     </section>
 
   </main>

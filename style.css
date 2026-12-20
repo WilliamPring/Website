@@ -6,7 +6,7 @@
   --bg:         #ffffff;
   --surface:    #f4f4f4;
   --text:       #111111;
-  --muted:      #555555;
+  --muted:      #5a5f66;
   --accent:     #0057b8;
   --border:     #e2e2e2;
   --dot:        #aaaaaa;
@@ -113,9 +113,88 @@ header h1 a:hover {
 
 header p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-bottom: 1.25rem;
-  max-width: 520px;
+  max-width: 560px;
+}
+
+/* Hero: claim, proof, call to action */
+.hero h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.hero .hero-role {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero .hero-claim {
+  font-size: 1.3rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--text);
+  max-width: 600px;
+  margin-bottom: 1rem;
+}
+
+.hero .hero-sub {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.hero-cta {
+  margin: 1.75rem 0 2rem;
+}
+
+.hero .hero-status {
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #2ea043;
+  margin-right: 0.5rem;
+  vertical-align: 0.05rem;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btn {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn--primary:hover {
+  color: var(--bg);
+  opacity: 0.9;
 }
 
 nav {
@@ -143,12 +222,56 @@ section {
 }
 
 section h2 {
-  font-size: 0.7rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+/* ----------------------------------------
+   Selected work cards
+   ---------------------------------------- */
+.cards {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.card .card-kicker {
+  font-size: 0.8rem;
   color: var(--muted);
-  margin-bottom: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.card .card-result {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
+}
+
+.card-media {
+  margin: 0.75rem 0;
 }
 
 /* ----------------------------------------
@@ -169,7 +292,7 @@ section h2 {
 }
 
 .project-header h3 {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -179,8 +302,8 @@ section h2 {
 }
 
 .project-list p {
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--text);
   margin-bottom: 0.3rem;
 }
 
@@ -218,7 +341,7 @@ section h2 {
 }
 
 .tl-year {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--muted);
   text-align: right;
   padding-top: 0.18rem;
@@ -243,7 +366,7 @@ section h2 {
 }
 
 .tl-company {
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 0.25rem;
@@ -258,14 +381,14 @@ section h2 {
 }
 
 .tl-role {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text);
   margin-bottom: 0.15rem;
 }
 
 .tl-role--prev {
-  font-size: 0.775rem;
+  font-size: 0.85rem;
   font-weight: 400;
   color: var(--muted);
 }
@@ -286,8 +409,8 @@ section h2 {
 }
 
 .tl-detail {
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--text);
   margin-top: 0.35rem;
 }
 
@@ -325,8 +448,9 @@ section h2 {
 }
 
 .tl-bullets li {
-  font-size: 0.825rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
   padding-left: 1rem;
   position: relative;
 }
@@ -335,7 +459,7 @@ section h2 {
   content: "–";
   position: absolute;
   left: 0;
-  color: var(--border);
+  color: var(--dot);
 }
 
 /* ----------------------------------------
@@ -370,8 +494,8 @@ section h2 {
 }
 
 .writing-list p {
-  font-size: 0.875rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--text);
   grid-column: 1 / -1;
   margin-top: -0.25rem;
 }
@@ -385,6 +509,12 @@ section h2 {
   color: var(--muted);
 }
 
+.section-intro {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: -0.75rem 0 1.5rem;
+}
+
 /* ----------------------------------------
    Section footer link (e.g. "All writing →")
    ---------------------------------------- */
@@ -395,81 +525,21 @@ section h2 {
 }
 
 /* ----------------------------------------
-   Toolbox tray (dock-style grid of tools)
+   Toolbox (one line per area)
    ---------------------------------------- */
-.tray-intro {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: -0.75rem 0 1.5rem;
-}
-
-.tray-group + .tray-group {
-  margin-top: 1.5rem;
-}
-
-.tray-group h3 {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.6rem;
-}
-
-.tray {
-  list-style: none;
+.toolbox {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
-  gap: 0.5rem;
-  padding: 0.6rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.6rem 1rem;
+  font-size: 0.95rem;
 }
 
-.tray li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.65rem 0.4rem 0.55rem;
-  border-radius: 8px;
-  text-align: center;
-  transition: background 0.15s, transform 0.15s;
-}
-
-.tray li:hover {
-  background: var(--bg);
-  transform: translateY(-2px);
-}
-
-.tray-icon {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 9px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 0.75rem;
+.toolbox dt {
   font-weight: 600;
-  color: var(--accent);
 }
 
-.tray li:hover .tray-icon {
-  border-color: var(--accent);
-}
-
-.tray-name {
-  font-size: 0.8rem;
-  font-weight: 500;
+.toolbox dd {
   color: var(--text);
-  line-height: 1.2;
-}
-
-.tray-role {
-  font-size: 0.7rem;
-  color: var(--muted);
-  line-height: 1.2;
 }
 
 /* ----------------------------------------
@@ -544,22 +614,20 @@ article {
 }
 
 article h2 {
-  font-size: 0.7rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 2.25rem 0 0.9rem;
+  color: var(--text);
+  margin: 2.5rem 0 0.9rem;
 }
 
 article p {
-  font-size: 0.95rem;
-  color: var(--muted);
+  font-size: 1rem;
+  color: var(--text);
   margin-bottom: 1rem;
 }
 
 article h3 {
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text);
   margin: 1.5rem 0 0.6rem;
@@ -604,8 +672,8 @@ article li a {
 
 article ul,
 article ol {
-  font-size: 0.95rem;
-  color: var(--muted);
+  font-size: 1rem;
+  color: var(--text);
   margin: 0 0 1rem 1.25rem;
 }
 
@@ -716,5 +784,18 @@ figcaption {
 
   .writing-list .date {
     display: none;
+  }
+
+  .hero .hero-claim {
+    font-size: 1.15rem;
+  }
+
+  .toolbox {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .toolbox dd {
+    margin-bottom: 0.6rem;
   }
 }

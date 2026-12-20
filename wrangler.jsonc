@@ -12,5 +12,21 @@
   },
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  // Staging: a second Worker serving the `develop` branch at stage-web.williampring.ca, so the
+  // live site and the next version can be compared side by side. Deployed by its own Workers Builds
+  // connection (branch: develop, command: npx wrangler deploy --env staging). Keep it behind
+  // Cloudflare Access: it is where unverified [X] claims live.
+  "env": {
+    "staging": {
+      "name": "personal-website-staging",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "stage-web.williampring.ca", "custom_domain": true }
+      ],
+      "observability": {
+        "enabled": true
+      }
+    }
+  }
 }
