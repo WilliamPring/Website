@@ -15,8 +15,9 @@
   --mono:       ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
+/* Dark: follows the system unless the toggle (theme.js) chose a side. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg:       #0f1115;
     --surface:  #1a1d23;
     --text:     #e8e8e8;
@@ -25,6 +26,48 @@
     --border:   #2a2e36;
     --dot:      #5a606b;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:       #0f1115;
+  --surface:  #1a1d23;
+  --text:     #e8e8e8;
+  --muted:    #a3a8b1;
+  --accent:   #6aa9ff;
+  --border:   #2a2e36;
+  --dot:      #5a606b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Easter egg: Konami code -> Linux console (theme.js) */
+:root.tty {
+  color-scheme: dark;
+  --bg:      #000000;
+  --surface: #0a0a0a;
+  --text:    #33ff66;
+  --muted:   #22bb44;
+  --accent:  #66ffcc;
+  --border:  #1f5f2f;
+  --dot:     #22bb44;
+  --font:    var(--mono);
+}
+
+:root.tty body::before {
+  content: "william@arch:~$ ./portfolio  (Esc to exit)";
+  display: block;
+  max-width: var(--max-width);
+  margin: 0 auto 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+:root.tty img {
+  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3);
 }
 
 /* ----------------------------------------
@@ -207,6 +250,20 @@ section h2 {
 
 .card-media {
   margin: 0.75rem 0;
+  max-width: 300px;
+}
+
+.card-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.card-media figcaption {
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
 }
 
 /* ----------------------------------------
@@ -450,6 +507,12 @@ section h2 {
   margin: -0.75rem 0 1.5rem;
 }
 
+.also {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
 /* ----------------------------------------
    Section footer link (e.g. "All writing →")
    ---------------------------------------- */
@@ -475,6 +538,34 @@ section h2 {
 
 .toolbox dd {
   color: var(--text);
+}
+
+/* ----------------------------------------
+   Theme toggle (inserted by theme.js)
+   ---------------------------------------- */
+body {
+  position: relative;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ----------------------------------------
@@ -682,6 +773,12 @@ figcaption {
    Responsive
    ---------------------------------------- */
 @media (max-width: 600px) {
+  /* keep the theme toggle clear of the title and breadcrumb */
+  main > header,
+  .breadcrumb {
+    padding-right: 2.75rem;
+  }
+
   /* Collapse timeline to dot + content, year moves inline */
   .timeline::before {
     left: 0.55rem;

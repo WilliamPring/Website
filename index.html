@@ -25,6 +25,7 @@
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="alternate" type="application/rss+xml" title="William Pring · Writing" href="https://williampring.ca/feed.xml">
   <link rel="stylesheet" href="style.css">
+  <script src="/theme.js"></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/fav/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/fav/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/fav/favicon-16x16.png">
@@ -63,7 +64,6 @@
       <nav aria-label="Sections">
         <a href="#work">Selected work</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
         <a href="#toolbox">Toolbox</a>
         <a href="writing">Writing</a>
       </nav>
@@ -75,8 +75,8 @@
         <li class="card">
           <p class="card-kicker">Work · 2025–present</p>
           <h3>Leading the My TELUS platform migration</h3>
-          <p>Designed the NestJS/Nx platform that replaces the Express backend-for-frontend behind My TELUS, then moved the app onto it route by route: a full audit of 100+ legacy routes, routes with no callers skipped instead of ported, and every move proven against the legacy tests before traffic switched.</p>
-          <p class="card-result">Result: 17 production services carrying ~40% of the app's API traffic · 1,400+ commits from 26 engineers since Feb 2025</p>
+          <p>Designed the NestJS/Nx platform that replaces the Express backend-for-frontend behind My TELUS, then moved the app onto it route by route: a full audit of 100+ legacy routes, routes with no callers skipped instead of ported, and each move checked against the legacy API tests before traffic switched.</p>
+          <p class="card-result">Result: 17 production services now carry ~40% of the app's API traffic, built with 26 engineers since Feb 2025</p>
           <div class="project-links">
             <!-- [X] drafts/ is not deployed: this link 404s until you run tools/publish-post.sh migrating-a-legacy-bff -->
             <a href="writing/migrating-a-legacy-bff">Write-up (soon)</a>
@@ -98,7 +98,13 @@
           <h3>apptray: a launcher I use every day</h3>
           <p>A window switcher, launcher and command runner for i3, written in Go with Fyne. Fuzzy search, Alt-Tab-style switching, search by what an app does, and ranking that learns from what I open.</p>
           <figure class="card-media">
-            <img src="/images/apptray-demo.gif" alt="apptray switching to an open window, fuzzy-searching apps, running a command and pinning an app" width="600" height="471" loading="lazy" decoding="async">
+            <a href="/images/apptray-demo.gif">
+              <picture>
+                <source srcset="/images/apptray.webp" type="image/webp">
+                <img src="/images/apptray.png" alt="apptray: typing 'code' lists the open editor window first, then the app" width="600" height="471" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <figcaption><a href="/images/apptray-demo.gif">Watch the demo (GIF)</a></figcaption>
           </figure>
           <p class="card-result">Result: one key now does the jobs of rofi, Alt-Tab and dmenu_run. Typing an app that's already open takes me to its window instead of opening a second copy, and tags group apps my own way, so I find them by what they're for, even when I've forgotten what they're called.</p>
           <div class="project-links">
@@ -106,6 +112,7 @@
           </div>
         </li>
       </ul>
+      <p class="also">Also: <a href="writing/linux-and-dotfiles">a decade of Arch and i3 configuration</a> and <a href="writing/gpu-passthrough">Windows in a VM with near-native GPU performance</a>. More in <a href="writing">writing</a>.</p>
     </section>
 
     <section id="experience">
@@ -119,20 +126,19 @@
             <p class="tl-company" data-years="2022–present">TELUS Digital <span class="tl-badge">current</span></p>
             <p class="tl-role">Tech Lead · Mar 2023–present · Remote</p>
             <p class="tl-role tl-role--prev">Senior Back End Engineer · 2022–2023 · Toronto</p>
-            <!-- Sources (Dec 2026): Dynatrace prod 22 Nov–20 Dec (17 services, ~11.5M req/day, ~41% on new platform);
+            <!-- Sources (Dec 2026): Dynatrace prod 22 Nov–20 Dec (17 services, ~11.5M req/day, ~41% on new platform;
+                 same-window p95: wireline summary 711→274 ms, fail 1.86%→0.003%; reward multibansummary 2843→1690 ms.
+                 NOT faster: wireless summary 548→845 ms, overview flat/slower — don't generalise);
                  api-platform-my-telus origin/main (1,481 commits, 26 authors, first commit 2025-02-03);
                  docs/deployment/bff-scale-sizing-2026.md; docs/PagerDutyCmdbDynatrace.md; myacc git history.
                  [X] Get public sign-off on every TELUS number before pushing. -->
             <ul class="tl-bullets">
-              <li>Architected a NestJS/Nx API platform to replace the legacy Express BFF behind the My TELUS app (200k+ users, 10M+ API requests a day): one deployable service per domain, shared libraries, path-based edge routing.</li>
-              <li>Audited 100+ legacy endpoints across 24 domains and led the migration route by route, sequenced by risk; skipped routes with no callers instead of porting them.</li>
-              <li>Backend reliability work that contributed to the iOS rating rising from 3.2 to 4.5 and crash-free sessions from 90% to 99.4%.</li>
-              <li>Moved the legacy BFF from OpenShift to GKE and replaced Jenkins and New Relic with GitHub Actions and Dynatrace managed in Terraform.</li>
-              <li>Sized autoscaling for 17 production services before peak season from CPU per request measured in Dynatrace; found 9 services still on a fixed-size placeholder and one pinned at its ceiling, and fixed them before a load test proved the new limits.</li>
+              <li>Started and lead the NestJS/Nx platform replacing the legacy Express BFF behind the My TELUS app (200k+ users, 10M+ API requests a day), with one independently deployed service per domain.</li>
+              <li>Backend reliability work that contributed to the iOS rating rising from 3.2 to 4.5 and crash-free sessions from 90% to 99.4%; moved the legacy BFF from OpenShift and Jenkins to GKE and GitHub Actions.</li>
+              <li>Measured against the legacy BFF over the same four weeks, the home-services bill summary on the new platform is 61% faster at p95 (711 → 274 ms) with failures down from 1.9% to near zero, and the rewards summary is 41% faster.</li>
+              <li>Sized autoscaling for all 17 production services before peak season from CPU per request measured in Dynatrace; found 9 still on a fixed-size placeholder and one pinned at its ceiling, and fixed them before load testing the new limits.</li>
               <li>Found 7 of 17 production domains paged nobody; wrote the guide that tags each domain and routes its alerts to the owning squad.</li>
-              <li>Wrote the API design guidelines, a CI-enforced CODEOWNERS check and the endpoint-porting recipe, later packaged as an AI coding-agent skill; 16 engineers have ported endpoints onto the platform.</li>
-              <li>Write the design docs that set direction across squads (platform architecture, capacity sizing, the account-info redesign) and present the migration's results and risks to VPs.</li>
-              <li>Mentor [X] engineers; [X] of them now own a domain end to end.</li>
+              <li>Write the design docs and standards squads build on (API guidelines, CI-enforced CODEOWNERS, an endpoint-porting recipe packaged as an AI coding-agent skill, used by 16 engineers), mentor [X] engineers, and present the migration's results and risks to VPs.</li>
             </ul>
             <div class="tl-links">
               <a href="https://apps.apple.com/us/app/my-telus/id543953973" target="_blank" rel="noopener">App Store ↗</a>
@@ -150,10 +156,8 @@
             <p class="tl-role tl-role--prev">Associate Back-end Engineer · 2019</p>
             <p class="tl-role tl-role--prev">Application Developer III · 2018–2019</p>
             <ul class="tl-bullets">
-              <!-- [X] Fill from memory or old performance reviews: one number per bullet beats three adjectives. -->
               <li>Built [X feature, e.g. the quote / purchase flow] for Manulife's travel insurance site in React, Node.js and .NET, used by [X] customers a year.</li>
-              <li>Owned the CI/CD pipelines on Azure and PCF: cut deploy time from [X] to [X] and added [X security scanning tool] to every build.</li>
-              <li>Reviewed [X]+ pull requests a month; [X concrete change you pushed, e.g. a shared lint/test baseline across N repos].</li>
+              <li>Owned the CI/CD pipelines on Azure and PCF: cut deploy time from [X] to [X] and added security scanning to every build.</li>
             </ul>
             <div class="tl-links">
               <a href="https://www.manulife-travel.ca/" target="_blank" rel="noopener">Manulife Travel ↗</a>
@@ -167,10 +171,7 @@
           <div class="tl-content">
             <p class="tl-company" data-years="2017–2018">Scoolu</p>
             <p class="tl-role">Lead Full Stack Developer · Kitchener</p>
-            <ul class="tl-bullets">
-              <li>Lead developer on a [X]-person founding team: chose [X stack] and built [X core product feature].</li>
-              <li>Shipped [X] end to end with the founders; [X outcome: users, schools, revenue, funding round].</li>
-            </ul>
+            <p class="tl-detail">Lead developer on a small founding team: chose the stack and shipped [X core product] end to end with the founders.</p>
             <div class="tl-links">
               <a href="https://scoolu.com" target="_blank" rel="noopener">View product ↗</a>
             </div>
@@ -178,101 +179,15 @@
         </li>
 
         <li class="tl-entry">
-          <span class="tl-year">2016–2017</span>
+          <span class="tl-year">2015–2017</span>
           <span class="tl-dot"></span>
           <div class="tl-content">
-            <p class="tl-company" data-years="2016–2017">My Pro Hero · Accelerator Center, Kitchener</p>
-            <p class="tl-role">Lead Full Stack Developer</p>
-            <ul class="tl-bullets">
-              <li>Built [X product] end to end as lead developer and managed one junior engineer.</li>
-              <li>Grew organic traffic from [X] to [X] a month through SEO and analytics work.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="tl-entry">
-          <span class="tl-year">2016–2017</span>
-          <span class="tl-dot"></span>
-          <div class="tl-content">
-            <p class="tl-company" data-years="2016–2017">Manulife</p>
-            <p class="tl-role">Web Services / Application Developer · Co-op · Toronto</p>
-            <ul class="tl-bullets">
-              <li>Built and maintained [X] REST APIs used by [X internal tools / partners].</li>
-              <li>Implemented PayPal and Moneris payment flows handling [X] transactions a [X month].</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="tl-entry">
-          <span class="tl-year">2016</span>
-          <span class="tl-dot"></span>
-          <div class="tl-content">
-            <p class="tl-company" data-years="2016">D2L</p>
-            <p class="tl-role">Courseware Developer · Kitchener</p>
-            <p class="tl-detail">Built [X] interactive courseware modules for D2L's e-learning platform, used in [X courses / institutions].</p>
-          </div>
-        </li>
-
-        <li class="tl-entry">
-          <span class="tl-year">2015–2016</span>
-          <span class="tl-dot"></span>
-          <div class="tl-content">
-            <p class="tl-company" data-years="2015–2016">Conestoga College</p>
-            <p class="tl-role">Senior Hardware Technician</p>
-            <p class="tl-role tl-role--prev">Junior Hardware Technician · 2015</p>
-            <p class="tl-detail">Lab support, PC repair and network cabling for [X] labs. Promoted to Senior within the year.</p>
+            <p class="tl-company" data-years="2015–2017">Earlier</p>
+            <p class="tl-detail">Lead developer at My Pro Hero (Accelerator Centre, Kitchener) · web services co-op at Manulife (REST APIs, PayPal and Moneris payments) · courseware developer at D2L · hardware technician at Conestoga College, promoted to senior within the year.</p>
           </div>
         </li>
 
       </ol>
-    </section>
-
-    <section id="projects">
-      <h2>Other projects</h2>
-      <ul class="project-list">
-        <li>
-          <div class="project-header">
-            <h3>My Linux Machine</h3>
-            <span class="year">2015–present</span>
-          </div>
-          <p>A decade of Arch and i3 configuration: window manager, shell, editor, and tooling, built from scratch. An ongoing exercise in knowing exactly what's running on your system.</p>
-          <div class="project-links">
-            <a href="writing/linux-and-dotfiles">Write-up</a>
-            <a href="https://github.com/WilliamPring/dotfile" target="_blank" rel="noopener">Dotfiles ↗</a>
-          </div>
-        </li>
-        <li>
-          <div class="project-header">
-            <h3>GPU Passthrough</h3>
-            <span class="year">2022–present</span>
-          </div>
-          <p>Windows in a VM with near-native GPU performance inside Arch: IOMMU, vfio-pci, CPU pinning, hugepages, and audio routed back through PipeWire.</p>
-          <div class="project-links">
-            <a href="writing/gpu-passthrough">Write-up</a>
-          </div>
-        </li>
-        <li>
-          <div class="project-header">
-            <h3>Mechanical Keyboards</h3>
-            <span class="year">2019–2020</span>
-          </div>
-          <p>Two custom keyboards built during COVID, learning the full process from scratch: sourcing parts, modding and lubing switches, soldering, and desoldering.</p>
-          <div class="project-links">
-            <a href="writing/building-a-mechanical-keyboard">Write-up</a>
-          </div>
-        </li>
-        <li>
-          <div class="project-header">
-            <h3>GPU Mining Rig</h3>
-            <span class="year">2017</span>
-          </div>
-          <p>A 6× GTX 1070 mining machine designed and built from scratch, and a lesson in thermal management: a frame redesign dropped GPU temps by 20°C.</p>
-          <div class="project-links">
-            <a href="writing/building-a-mining-rig">Write-up</a>
-          </div>
-        </li>
-      </ul>
-      <a class="section-more" href="writing">All writing →</a>
     </section>
 
     <section id="toolbox">
