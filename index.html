@@ -79,14 +79,20 @@
             <p class="tl-company" data-years="2022–present">TELUS Digital <span class="tl-badge">current</span></p>
             <p class="tl-role">Tech Lead · Mar 2023–present · Remote</p>
             <p class="tl-role tl-role--prev">Senior Back End Engineer · 2022–2023 · Toronto</p>
-            <ul class="tl-bullets">
-              <li>Started and lead the NestJS/Nx platform replacing the legacy Express BFF behind the My TELUS app (200k+ users, 10M+ API requests a day), with one independently deployed service per domain.</li>
-              <li>Backend reliability work that contributed to the iOS rating rising from 3.2 to 4.5 and crash-free sessions from 90% to 99.4%; moved the legacy BFF from OpenShift and Jenkins to GKE and GitHub Actions.</li>
-              <li>Measured against the legacy BFF over the same four weeks, the home-services bill summary on the new platform is 61% faster at p95 (711 → 274 ms) with failures down from 1.9% to near zero, and the rewards summary is 41% faster.</li>
-              <li>Sized autoscaling for all 17 production services before peak season from CPU per request measured in Dynatrace; found 9 still on a fixed-size placeholder and one pinned at its ceiling, and fixed them before load testing the new limits.</li>
-              <li>Found 7 of 17 production domains paged nobody; wrote the guide that tags each domain and routes its alerts to the owning squad.</li>
-              <li>Write the design docs and standards squads build on (API guidelines, CI-enforced CODEOWNERS, an endpoint-porting recipe packaged as an AI coding-agent skill, used by 16 engineers), mentor engineers, and present the migration's results and risks to VPs.</li>
-            </ul>
+
+<ul class="tl-bullets">
+  <li>Led the design and development of a new NestJS/Nx backend platform replacing the legacy Express BFF behind the My TELUS app (200K+ users, 10M+ API requests/day), introducing independently deployable services aligned to business domains.</li>
+
+  <li>Drove backend reliability improvements that contributed to iOS app ratings increasing from 3.2 to 4.5 and crash-free sessions improving from 90% to 99.4%. Migrated the legacy BFF from OpenShift/Jenkins to GKE/GitHub Actions.</li>
+
+  <li>Delivered measurable performance gains against the legacy BFF over a four-week comparison: reduced home-services bill summary p95 latency by 61% (711 → 274 ms), cut failures from 1.9% to near zero, and improved rewards summary latency by 41%.</li>
+
+  <li>Led production autoscaling readiness across all 17 services ahead of peak season, using Dynatrace CPU-per-request metrics to identify and resolve 9 services still running on placeholder configurations and one operating at its scaling ceiling before load testing.</li>
+
+  <li>Identified critical observability gaps across production domains, finding that 7 of 17 domains had no paging coverage. Authored and drove adoption of a standardized alert-routing guide connecting domain-level alerts to their owning squads.</li>
+
+  <li>Established engineering standards and technical direction through architecture proposals, API guidelines, CI-enforced CODEOWNERS, and an endpoint migration playbook packaged as an AI coding-agent skill and adopted by 16 engineers. Mentored engineers and presented migration progress, results, and risks to VP-level leadership.</li>
+</ul>
             <div class="tl-links">
               <a href="https://apps.apple.com/us/app/my-telus/id543953973" target="_blank" rel="noopener">App Store ↗</a>
               <a href="https://play.google.com/store/apps/details?id=com.telus.myaccount" target="_blank" rel="noopener">Google Play ↗</a>
