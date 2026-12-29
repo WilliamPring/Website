@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ship a change to my homelab · William Pring</title>
+  <meta name="description" content="Step through what happens to a change in my GitOps homelab: Renovate, CI, Argo CD and the rules that decide what deploys itself, plus a replay of an outage I caused.">
+  <link rel="canonical" href="https://williampring.ca/demo/homelab">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://williampring.ca/demo/homelab">
+  <meta property="og:title" content="Ship a change to my homelab">
+  <meta property="og:description" content="Step through what happens to a change in my GitOps homelab, and replay an outage I caused.">
+  <meta property="og:site_name" content="William Pring">
+  <meta property="og:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta name="author" content="William Pring">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="homelab.css">
+  <script src="/theme.js"></script>
+  <script src="homelab.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/fav/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fav/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fav/favicon-16x16.png">
+  <link rel="icon" href="/images/fav/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <main id="content" class="demo-page">
+    <nav class="breadcrumb">
+      <a href="../">William Pring</a> <span>/</span> homelab demo
+    </nav>
+
+    <header class="article-header">
+      <h1>Ship a change to my homelab</h1>
+      <p class="demo-lede">My homelab is k3s on Proxmox, and git is the only way in: Renovate and I open pull requests,
+        CI checks them, Argo CD deploys them. Pick a change below and step through what happens to it.
+        The rules are the real ones from
+        <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">the repo</a>; version numbers are examples.</p>
+    </header>
+
+    <div class="hl">
+      <div id="hl-picker" class="hl-picker" role="group" aria-label="Pick a change"></div>
+
+      <div class="hl-stage">
+        <p id="hl-blurb" class="hl-blurb"></p>
+        <ol id="hl-track" class="hl-track" aria-label="Pipeline"></ol>
+        <ol id="hl-log" class="hl-log" aria-live="polite"></ol>
+        <div id="hl-choice" class="hl-choice" hidden>
+          <p id="hl-choice-q"></p>
+          <div id="hl-choice-opts"></div>
+        </div>
+        <div id="hl-end" class="hl-end" hidden></div>
+        <div class="hl-controls">
+          <button type="button" id="hl-next" class="hl-btn hl-btn--primary">Next step</button>
+          <button type="button" id="hl-restart" class="hl-btn">Start over</button>
+        </div>
+      </div>
+
+      <div id="hl-bark" class="hl-bark" role="status" aria-live="polite" hidden>
+        <span class="hl-bark-app">Bark · argocd</span>
+        <span id="hl-bark-text"></span>
+      </div>
+    </div>
+
+    <section class="demo-try">
+      <h2>The rules behind it</h2>
+      <ul>
+        <li><strong>Git is the only way in.</strong> Every <code>kubernetes/apps/&lt;namespace&gt;/&lt;app&gt;/</code> directory becomes an Argo CD Application. Nobody writes one by hand or fixes things with <code>kubectl edit</code>, and a hand-edit to a generated Application is overwritten within a second.</li>
+        <li><strong>Only some apps deploy themselves.</strong> About ten are on an auto-sync allow-list, and Renovate merges their non-major updates once CI is green and the release is three days old. Apps whose database migrations can't be undone, the alerting path, and cluster plumbing wait for me.</li>
+        <li><strong>CI enforces the repo's own rules,</strong> not just valid YAML: pinned image tags, TLS on every Ingress, secret references that point at real keys, readiness probes.</li>
+        <li><strong>Every PR shows what it does to the cluster.</strong> A workflow renders every app before and after the change and posts the diff.</li>
+      </ul>
+      <p class="demo-note">The code: <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">github.com/WilliamPring/Homelab ↗</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>William Pring · Greater Toronto Area · <a href="mailto:contact@williampring.ca">contact@williampring.ca</a> · <a href="/feed.xml">RSS</a></p>
+  </footer>
+</body>
+</html>
