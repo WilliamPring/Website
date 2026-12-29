@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try apptray in your browser · William Pring</title>
+  <meta name="description" content="A playable demo of apptray, a launcher and window switcher for i3 and sway: fuzzy search, a window switcher, pins and groups, quick settings and a power menu.">
+  <link rel="canonical" href="https://williampring.ca/demo/apptray">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://williampring.ca/demo/apptray">
+  <meta property="og:title" content="Try apptray in your browser">
+  <meta property="og:description" content="A playable demo of apptray, a launcher and window switcher for i3 and sway.">
+  <meta property="og:site_name" content="William Pring">
+  <meta property="og:image" content="https://williampring.ca/images/og/default.jpg">
+  <meta name="author" content="William Pring">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="apptray.css">
+  <script src="/theme.js"></script>
+  <script src="apptray.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/fav/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fav/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fav/favicon-16x16.png">
+  <link rel="icon" href="/images/fav/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <main id="content" class="demo-page">
+    <nav class="breadcrumb">
+      <a href="../">William Pring</a> <span>/</span> apptray demo
+    </nav>
+
+    <header class="article-header">
+      <h1>Try apptray</h1>
+      <p class="demo-lede">This is a stand-in for the real thing: the same apps, windows, keys and wording as
+        <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">apptray</a>'s own demo,
+        rebuilt for the browser. Nothing on your machine is touched. Click the window and start typing.</p>
+    </header>
+
+    <figure class="demo-touch">
+      <img src="/images/apptray-demo.gif" alt="apptray in use: searching apps, switching windows and opening the power menu" width="600" height="471" loading="lazy" decoding="async">
+      <figcaption>The playable demo needs a keyboard, so here it is in motion. Open this page on a computer to try it yourself.</figcaption>
+    </figure>
+
+    <div class="demo-stage">
+      <div id="apptray" class="at" tabindex="-1" aria-label="apptray demo">
+        <div class="at-bar">
+          <input id="at-input" class="at-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 aria-label="Search" aria-controls="at-list">
+        </div>
+        <div id="at-crumb" class="at-crumb" aria-live="polite"></div>
+        <ul id="at-list" class="at-list" role="listbox" aria-label="Results"></ul>
+        <div id="at-hint" class="at-hint"></div>
+        <div id="at-tabs" class="at-tabs" role="tablist"></div>
+        <div id="at-closed" class="at-closed" hidden>
+          <p id="at-closed-what"></p>
+          <p class="at-closed-again">apptray closed. <button type="button" id="at-reopen">Open it again</button> or press any key.</p>
+        </div>
+      </div>
+
+      <div class="demo-controls">
+        <label>Theme
+          <select id="at-theme"></select>
+        </label>
+        <button type="button" id="at-reset">Reset demo</button>
+      </div>
+    </div>
+
+    <section class="demo-try">
+      <h2>Things to try</h2>
+      <ul>
+        <li><kbd>thb</kbd>: fuzzy matching finds Thunderbird.</li>
+        <li><kbd>patch</kbd>: no name matches, so qpwgraph is found by its keywords.</li>
+        <li><kbd>fire</kbd>: Firefox is already open, so its window comes first.</li>
+        <li><kbd>&gt;top</kbd>: run a command. <kbd>Shift+Enter</kbd> runs it in a terminal.</li>
+        <li><kbd>Tab</kbd>: the Windows, Browse and System tabs. <kbd>Ctrl+G</kbd> goes to the window that needs you.</li>
+        <li><kbd>Ctrl+S</kbd> pins the selected app; <kbd data-key="tag">Alt+T</kbd> tags it into a group of your own, which then shows up in Browse.</li>
+        <li>On System, <kbd>Shift+Enter</kbd> on Night light flips it and stays open; <kbd>Enter</kbd> on Reboot asks first.</li>
+      </ul>
+      <p class="demo-note">Your browser keeps some keys for itself. In the real apptray, tagging is <kbd>Ctrl+T</kbd>; on Windows and Linux that opens a browser tab,
+        so this demo uses <kbd>Alt+T</kbd> instead (and <kbd>Alt+S</kbd> works for pinning too). <kbd>Ctrl+N</kbd> is the browser's as well:
+        use the arrow keys.</p>
+      <p class="demo-note">Get the real one: <a href="https://github.com/WilliamPring/apptray" target="_blank" rel="noopener">github.com/WilliamPring/apptray ↗</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>William Pring · Greater Toronto Area · <a href="mailto:contact@williampring.ca">contact@williampring.ca</a> · <a href="/feed.xml">RSS</a></p>
+  </footer>
+</body>
+</html>
