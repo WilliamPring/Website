@@ -244,8 +244,10 @@ section h2 {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text);
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
 }
 
 .card-media {
