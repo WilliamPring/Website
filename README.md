@@ -6,7 +6,7 @@ Static personal site served by Cloudflare Workers static assets (`wrangler.jsonc
 
 | Path | What |
 |---|---|
-| `index.html` | Home: claim + CTA, selected work, experience, other projects, toolbox |
+| `index.html` | Home: claim + CTA, experience, projects, toolbox |
 | `writing.html` | All write-ups (served at `/writing`) |
 | `writing/*.html` | Articles (served extensionless, e.g. `/writing/gpu-passthrough`) |
 | `drafts/` | Unpublished posts; **never deployed** (`.assetsignore`) |

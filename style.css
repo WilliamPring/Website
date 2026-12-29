@@ -523,21 +523,81 @@ section h2 {
 }
 
 /* ----------------------------------------
-   Toolbox (one line per area)
+   Toolbox tray (dock-style grid of tools)
    ---------------------------------------- */
-.toolbox {
-  display: grid;
-  grid-template-columns: 7rem 1fr;
-  gap: 0.6rem 1rem;
-  font-size: 0.95rem;
+.tray-intro {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: -0.75rem 0 1.5rem;
 }
 
-.toolbox dt {
+.tray-group + .tray-group {
+  margin-top: 1.5rem;
+}
+
+.tray-group h3 {
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.6rem;
 }
 
-.toolbox dd {
+.tray {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: 0.5rem;
+  padding: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tray li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.4rem 0.55rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.tray li:hover {
+  background: var(--bg);
+  transform: translateY(-2px);
+}
+
+.tray-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tray li:hover .tray-icon {
+  border-color: var(--accent);
+}
+
+.tray-name {
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text);
+  line-height: 1.2;
+}
+
+.tray-role {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.2;
 }
 
 /* ----------------------------------------
@@ -816,14 +876,5 @@ figcaption {
 
   .writing-list .date {
     display: none;
-  }
-
-  .toolbox {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-  }
-
-  .toolbox dd {
-    margin-bottom: 0.6rem;
   }
 }
