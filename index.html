@@ -145,7 +145,7 @@
           <p class="card-kicker">2026–present</p>
           <h3>A homelab run like production</h3>
           <p>k3s on Proxmox, every app deployed by Argo CD from git. Updates auto-merge only for apps that can roll back; databases and cluster plumbing stay manual. Secrets in OpenBao, Cloudflare in OpenTofu, a CI check that enforces the repo's own rules.</p>
-          <p class="card-result">Result: 20+ apps on 2 nodes · 430+ commits since Aug 2026 · every change rendered and checked in CI</p>
+          <p class="card-result">Result: 20+ apps on 2 Kubernetes Nodes back with a TrueNas Server · every change rendered and checked in CI (argo)</p>
           <div class="project-links">
             <a href="https://github.com/WilliamPring/Homelab" target="_blank" rel="noopener">Code ↗</a>
             <a href="/demo/homelab">Ship a change to it ↗</a>
@@ -184,7 +184,24 @@
           <li><span class="tray-icon" aria-hidden="true">AI</span><span class="tray-name">AI tooling</span><span class="tray-role">Agentic dev</span></li>
         </ul>
       </div>
-
+      <div class="tray-group">
+        <h3>Homelab platform</h3>
+        <ul class="tray">
+          <li><span class="tray-icon" aria-hidden="true">PVE</span><span class="tray-name">Proxmox</span><span class="tray-role">Hypervisor</span></li>
+          <li><span class="tray-icon" aria-hidden="true">k3s</span><span class="tray-name">k3s</span><span class="tray-role">Kubernetes</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Ar</span><span class="tray-name">Argo CD</span><span class="tray-role">GitOps</span></li>
+          <li><span class="tray-icon" aria-hidden="true">An</span><span class="tray-name">Ansible</span><span class="tray-role">Provisioning</span></li>
+          <li><span class="tray-icon" aria-hidden="true">tf</span><span class="tray-name">OpenTofu</span><span class="tray-role">Cloudflare as code</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Ob</span><span class="tray-name">OpenBao</span><span class="tray-role">Secrets</span></li>
+          <li><span class="tray-icon" aria-hidden="true">ES</span><span class="tray-name">External Secrets</span><span class="tray-role">Secrets to k8s</span></li>
+          <li><span class="tray-icon" aria-hidden="true">CF</span><span class="tray-name">Cloudflare</span><span class="tray-role">DNS, Tunnel &amp; Access</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Tl</span><span class="tray-name">Tailscale</span><span class="tray-role">Mesh VPN</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Pr</span><span class="tray-name">Prometheus</span><span class="tray-role">Metrics</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Lk</span><span class="tray-name">Loki</span><span class="tray-role">Logs</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Gf</span><span class="tray-name">Grafana</span><span class="tray-role">Dashboards</span></li>
+          <li><span class="tray-icon" aria-hidden="true">Gt</span><span class="tray-name">Gatus</span><span class="tray-role">Uptime</span></li>
+        </ul>
+      </div>
       <div class="tray-group">
         <h3>Desktop</h3>
         <ul class="tray">
@@ -201,25 +218,7 @@
         </ul>
       </div>
 
-      <div class="tray-group">
-        <h3>Homelab platform</h3>
-        <ul class="tray">
-          <li><span class="tray-icon" aria-hidden="true">PVE</span><span class="tray-name">Proxmox</span><span class="tray-role">Hypervisor</span></li>
-          <li><span class="tray-icon" aria-hidden="true">k3s</span><span class="tray-name">k3s</span><span class="tray-role">Kubernetes</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Ar</span><span class="tray-name">Argo CD</span><span class="tray-role">GitOps</span></li>
-          <li><span class="tray-icon" aria-hidden="true">An</span><span class="tray-name">Ansible</span><span class="tray-role">Provisioning</span></li>
-          <li><span class="tray-icon" aria-hidden="true">tf</span><span class="tray-name">OpenTofu</span><span class="tray-role">Cloudflare as code</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Ob</span><span class="tray-name">OpenBao</span><span class="tray-role">Secrets</span></li>
-          <li><span class="tray-icon" aria-hidden="true">ES</span><span class="tray-name">External Secrets</span><span class="tray-role">Secrets to k8s</span></li>
-          <li><span class="tray-icon" aria-hidden="true">CF</span><span class="tray-name">Cloudflare</span><span class="tray-role">Tunnel &amp; Access</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Tl</span><span class="tray-name">Tailscale</span><span class="tray-role">Mesh VPN</span></li>
-          <li><span class="tray-icon" aria-hidden="true">cm</span><span class="tray-name">cert-manager</span><span class="tray-role">TLS</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Pr</span><span class="tray-name">Prometheus</span><span class="tray-role">Metrics</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Lk</span><span class="tray-name">Loki</span><span class="tray-role">Logs</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Gf</span><span class="tray-name">Grafana</span><span class="tray-role">Dashboards</span></li>
-          <li><span class="tray-icon" aria-hidden="true">Gt</span><span class="tray-name">Gatus</span><span class="tray-role">Uptime</span></li>
-        </ul>
-      </div>
+
     </section>
 
   </main>
